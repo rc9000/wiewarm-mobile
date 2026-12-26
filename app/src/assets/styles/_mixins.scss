@@ -58,42 +58,6 @@
   }
 }
 
-@mixin stripe-effect {
-  position: relative;
-  display: inline-block;
-  overflow: hidden;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: repeating-radial-gradient(
-      circle 4px at 50% -4px,
-      transparent 0 2px,
-      rgba(255, 255, 255, 0.5) 2px 4px
-    );
-    background-size: 20px 20px;
-    pointer-events: none;
-  }
-}
-
-// Gradient text (handles background-clip + webkit fill)
-@mixin gradient-text($from, $to) {
-  background: linear-gradient(to bottom, $from, $to);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  &:hover {
-    background: linear-gradient(to bottom, $to, $from);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-}
-
 // Accessibility – Focus-Ring
 @mixin focus-ring($offset: $focus-outline-offset) {
   &:focus-visible {

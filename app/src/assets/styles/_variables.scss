@@ -30,12 +30,6 @@ $color-water-river: var(--color-water-river) !default;
 $color-water-river-deep: var(--color-water-river-deep) !default;
 $color-water-lake: var(--color-water-lake) !default;
 
-// Orama search accent
-$color-orama-violet: #6c47ff !default;
-$color-orama-violet-soft: #f2efff !default;
-$color-orama-violet-border: rgba(108, 71, 255, 0.28) !default;
-$color-orama-violet-ring: rgba(108, 71, 255, 0.25) !default;
-
 // Semantic states
 $color-error: var(--color-error) !default;
 $color-success: var(--color-success) !default;
@@ -85,10 +79,6 @@ $radius-sm: 0.25rem !default; //4px
 $radius-md: 0.5rem !default; //8px
 $radius-l: 1.25rem !default; //16px
 
-// Fixed row heights
-$row-height-sm: 52px !default;
-$row-height-md: 81px !default;
-
 // Smallest comfortable touch target
 $touch-size: 2.75rem !default; //44px
 
@@ -105,14 +95,4 @@ $transition-slow: 0.5s ease-in-out !default;
 $focus-outline-color: currentColor !default; // contrast on light, dark and inverted rows
 $focus-outline-width: 3px !default;
 $focus-outline-offset: -3px !default;
-
-// Temperatur-Styles loop
-$temp-colors: (
-  cold: #1f5f99,
-  cool: #0077b6,
-  mild: #8a6500,
-  warm: #a24e00,
-  hot: #b42318,
-  unknown: $color-text-muted,
-);
 

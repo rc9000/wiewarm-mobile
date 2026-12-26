@@ -40,13 +40,6 @@
   }
 }
 
-@mixin dialog-link {
-  display: inline-block;
-  font-size: $font-size-lg;
-  color: $color-text;
-  text-decoration: none;
-}
-
 @mixin dialog-title {
   font-size: $font-size-lg;
   font-weight: $font-weight-bold;
