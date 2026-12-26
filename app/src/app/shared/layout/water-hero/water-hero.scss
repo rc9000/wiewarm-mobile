@@ -70,8 +70,8 @@
 .hero-number {
   display: block;
   /* Digits carry a little space of their own on the left. */
-  padding: 5cqi 0 0 calc(var(--page-inset) - 0.03em);
-  font-size: min(36cqi, 21rem);
+  padding: calc(6.5cqi + 6.4cqi) 0 0 calc(var(--page-inset) - 0.03em);
+  font-size: 36cqi;
   font-weight: 900;
   line-height: 0;
   letter-spacing: -0.045em;
@@ -82,6 +82,12 @@
     height: 0.71em;
     content: "";
   }
+
+  /* One digit less leaves room for bigger ones. The padding gives way by the same height, so the waterline stays. */
+  &.is-short {
+    padding-top: 6.5cqi;
+    font-size: 45cqi;
+  }
 }
 
 /* The flat colour shows before the first frame and wherever WebGL is missing. */
@@ -89,12 +95,11 @@
   position: relative;
   /* Overlaps by a pixel, so rounding never leaves a gap below the digits. */
   margin-top: -1px;
-  flex: 1 0 min(40cqi, 21rem);
-  min-height: min(40cqi, 21rem);
+  height: 40cqi;
   background: #1ab0cc;
 
   &[data-kind="river"] {
-    background: #00806f;
+    background: #1c918f;
   }
 
   &[data-kind="lake"] {
@@ -111,6 +116,43 @@
     &[hidden] {
       display: none;
     }
+  }
+}
+
+/* Wide: name on the left, number on the right, the water as a band across the page. */
+@media (min-width: $breakpoint-md) {
+  :host {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .hero-head {
+    padding-top: 4cqi;
+  }
+
+  .hero-title {
+    padding-right: 0;
+    font-size: clamp(2.25rem, 6cqi, 5.5rem);
+  }
+
+  .hero-place {
+    font-size: clamp(1.25rem, 2.8cqi, 2.5rem);
+  }
+
+  .hero-time {
+    font-size: clamp(1rem, 1.5cqi, 1.25rem);
+  }
+
+  .hero-number,
+  .hero-number.is-short {
+    align-self: end;
+    padding: 3cqi calc(var(--page-inset) + 0.02em) 0 0;
+    font-size: min(24cqi, 24rem);
+  }
+
+  .hero-water {
+    grid-column: 1 / -1;
+    height: clamp(8rem, 12cqi, 13rem);
   }
 }
 

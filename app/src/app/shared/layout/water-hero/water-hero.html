@@ -6,7 +6,7 @@
   <time class="hero-time" [class.is-stale]="stale()" [attr.datetime]="date()">{{ measured() }}</time>
   <ng-content />
 </div>
-<data class="hero-number" [value]="temperature()"><span #digits aria-hidden="true">{{ value() }}</span><span class="visually-hidden">{{ temperature().toFixed(1) }} °C</span></data>
+<data class="hero-number" [class.is-short]="value().length < 5" [value]="temperature()"><span #digits aria-hidden="true">{{ value() }}</span><span class="visually-hidden">{{ temperature().toFixed(1) }} °C</span></data>
 <div class="hero-water" [attr.data-kind]="kind()" aria-hidden="true">
   <canvas #water></canvas>
   <app-water-prop [kind]="kind()" />

@@ -42,7 +42,7 @@ app-news-section {
   right: calc(var(--page-inset) - 0.625rem);
 }
 
-/* Phone: the hero scrolls away with the page, this strip keeps the number in reach. */
+/* The hero scrolls away with the page, this strip keeps the number in reach. */
 .mini-hero {
   position: sticky;
   z-index: 900;
@@ -59,7 +59,7 @@ app-news-section {
   cursor: pointer;
 
   &[data-kind="river"] {
-    background: #006156;
+    background: #0b6465;
   }
 
   &[data-kind="lake"] {
@@ -83,22 +83,12 @@ app-news-section {
   letter-spacing: -0.04em;
 }
 
-/* Wide: number and water stay in view on the left while the list scrolls on the right. */
+/* Wide: the number takes the right corner, so the star moves below the measuring time. */
 @media (min-width: $breakpoint-md) {
-  .stations {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-
-  .station-hero {
-    position: sticky;
-    top: var(--app-header-height, 0px);
-    min-height: calc(100svh - var(--app-header-height, 0px));
-  }
-
-  .mini-hero {
-    display: none;
+  .hero-favorite {
+    position: static;
+    display: block;
+    margin: $space-2 0 0 -0.625rem;
   }
 }
 

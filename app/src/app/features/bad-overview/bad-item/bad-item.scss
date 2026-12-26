@@ -111,6 +111,34 @@
   font-weight: 500;
 }
 
+/* Wide: one line per station, like a timetable. */
+@media (min-width: $breakpoint-md) {
+  :host {
+    grid-template-columns: 2.5rem minmax(0, 5fr) minmax(0, 6fr) 7rem 6rem;
+    column-gap: $space-4;
+  }
+
+  .row-text,
+  .row-reading {
+    display: contents;
+  }
+
+  .row-time {
+    grid-column: 4;
+    grid-row: 1;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    pointer-events: none;
+  }
+
+  .row-temp {
+    grid-column: 5;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    pointer-events: none;
+  }
+}
+
 :host(.is-focused) :is(.row-canton, .row-place, .row-time, .row-temp) {
   color: inherit;
 }
