@@ -11,8 +11,8 @@ export interface Reflection {
 }
 
 export interface WaterRenderer {
-  /** Shows another number or water. The reflection ripples unless this is the first call. */
-  show(kind: WaterKind, reflection: Reflection): void;
+  /** Shows another number or water, warmth from 0 to 1. The reflection ripples unless this is the first call. */
+  show(kind: WaterKind, warmth: number, reflection: Reflection): void;
   /** Redraws the same content after a size change, without a ripple. */
   resize(reflection: Reflection): void;
   destroy(): void;
@@ -36,6 +36,7 @@ uniform float uRatio;    // device pixels per CSS pixel
 uniform float uTime;
 uniform float uRipple;   // 1 right after a change, 0 when calm
 uniform float uFrom, uTo, uBlend;
+uniform float uWarmth;    // 0 cold: dark and calm, 1 warm: bright and lively
 uniform float uLight;     // 1 for a light number on a dark page
 uniform float uTextHeight; // height of the number's texture relative to the canvas height
 uniform sampler2D uText;
@@ -122,9 +123,12 @@ void main() {
     ink = vec3(.0, .10, .15);
   }
 
+  color *= mix(mix(.74, 1.08, uWarmth), 1.0, glint);
+
   // The number, mirrored at the waterline: sharp where it touches, sliced by the waves further down.
   float speed = kind < .5 ? .9 : .4;
   float strength = (kind < .5 ? .15 : kind < 1.5 ? .085 : .10) + uRipple * .22;
+  strength *= mix(.7, 1.15, uWarmth);
   vec2 slice = vec2(q.x * 2.2, far * 18.0);
   float sway = noise(slice + vec2(t * speed, t * speed * .6 + uRipple * 5.0)) - .5
     + (noise(slice * vec2(1.7, 2.3) - vec2(0, t * speed)) - .5) * .6;
@@ -182,12 +186,15 @@ export function createWaterRenderer(canvas: HTMLCanvasElement, options: { still:
   const uniforms = {
     size: uniform('uSize'), time: uniform('uTime'), ripple: uniform('uRipple'), from: uniform('uFrom'),
     to: uniform('uTo'), blend: uniform('uBlend'), textHeight: uniform('uTextHeight'), light: uniform('uLight'),
-    ratio: uniform('uRatio'),
+    ratio: uniform('uRatio'), warmth: uniform('uWarmth'),
   };
   const ink = document.createElement('canvas');
 
   let from = 0;
   let to = 0;
+  let fromWarmth = 0;
+  let toWarmth = 0;
+  let clock = 0;
   let shown = false;
   let changedAt = -Infinity;
   let frame = 0;
@@ -200,19 +207,24 @@ export function createWaterRenderer(canvas: HTMLCanvasElement, options: { still:
     const calm = Math.min(1, Math.max(0, age / RIPPLE_SECONDS));
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uniforms.size, canvas.width, canvas.height);
+    const blend = options.still ? 1 : Math.min(1, age / 0.5);
+    const warmth = fromWarmth + (toWarmth - fromWarmth) * blend;
+    gl.uniform1f(uniforms.warmth, warmth);
+    // Warm water moves faster. Counted per frame, so a new speed never makes the waves jump.
     // Wrapped, so the noise keeps its precision on tabs that stay open for days.
-    gl.uniform1f(uniforms.time, options.still ? 4 : (now / 1000) % 3600);
+    clock = (clock + Math.min(0.1, Math.max(0, now - lastDraw) / 1000) * (0.45 + 0.7 * warmth)) % 3600;
+    lastDraw = now;
+    gl.uniform1f(uniforms.time, options.still ? 4 : clock);
     gl.uniform1f(uniforms.ripple, options.still ? 0 : (1 - calm) ** 2);
     gl.uniform1f(uniforms.from, from);
     gl.uniform1f(uniforms.to, to);
-    gl.uniform1f(uniforms.blend, options.still ? 1 : Math.min(1, age / 0.5));
+    gl.uniform1f(uniforms.blend, blend);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
   function tick(now: number) {
     frame = requestAnimationFrame(tick);
     if (now - lastDraw < FRAME_MS - 2) return;
-    lastDraw = now;
     draw(now);
   }
 
@@ -247,10 +259,12 @@ export function createWaterRenderer(canvas: HTMLCanvasElement, options: { still:
   observer.observe(canvas);
 
   return {
-    show(kind, reflection) {
+    show(kind, warmth, reflection) {
       upload(reflection);
       from = shown ? to : kindIndex[kind];
       to = kindIndex[kind];
+      fromWarmth = shown ? toWarmth : warmth;
+      toWarmth = warmth;
       if (shown) changedAt = performance.now();
       shown = true;
       refresh();

@@ -15,6 +15,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../services/storage/theme.service';
 import type { WaterKind } from '../../util/water-kind.util';
+import { waterWarmth } from '../../util/water-kind.util';
 import type { Reflection, WaterRenderer } from '../../util/water-renderer.util';
 import { createWaterRenderer } from '../../util/water-renderer.util';
 import { WaterPropComponent } from './water-prop';
@@ -56,6 +57,7 @@ export class WaterHeroComponent {
       const renderer = this.renderer();
       const kind = this.kind();
       const value = this.value();
+      const warmth = waterWarmth(this.temperature());
       this.theme.darkMode();
       if (!renderer) return;
 
@@ -63,7 +65,7 @@ export class WaterHeroComponent {
       onCleanup(() => (current = false));
       this.zone.runOutsideAngular(() => {
         const show = () => {
-          if (current) renderer.show(kind, this.readReflection());
+          if (current) renderer.show(kind, warmth, this.readReflection());
         };
         const { font } = this.readReflection();
         // Draw the reflection only once the web font is there, otherwise it would show other digits than the number.

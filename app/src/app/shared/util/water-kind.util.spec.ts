@@ -1,4 +1,4 @@
-import { waterKind } from './water-kind.util';
+import { waterKind, waterWarmth } from './water-kind.util';
 
 describe('waterKind', () => {
   const cases: [string, string, string][] = [
@@ -20,4 +20,10 @@ describe('waterKind', () => {
       expect(waterKind(basin, bath)).toBe(kind as ReturnType<typeof waterKind>);
     });
   }
+});
+
+describe('waterWarmth', () => {
+  it('goes from cold to warm and stays within 0 and 1', () => {
+    expect([2, 5, 15, 25, 33].map(waterWarmth)).toEqual([0, 0, 0.5, 1, 1]);
+  });
 });

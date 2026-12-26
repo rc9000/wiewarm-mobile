@@ -13,6 +13,11 @@ export function waterKind(basin: string, bath: string): WaterKind {
   return kindFromName(basin) ?? kindFromName(bath) ?? 'pool';
 }
 
+/** 0 for cold (5 °C and below), 1 for warm water (25 °C and above). */
+export function waterWarmth(temperature: number): number {
+  return Math.min(1, Math.max(0, (temperature - 5) / 20));
+}
+
 function kindFromName(value: string): WaterKind | null {
   const name = value.toLocaleLowerCase('de-CH');
   if (poolNames.test(name)) return 'pool';
