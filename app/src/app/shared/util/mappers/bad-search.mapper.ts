@@ -35,16 +35,16 @@ export function mapBadItemToSearchSuggestionDocuments(
 ): BadSearchSuggestionDocument[] {
   const suggestions = new Map<string, string>();
 
-  SUGGEST_PROPERTIES.flatMap((property) => {
+  for (const property of SUGGEST_PROPERTIES) {
     const value = item[property];
-    return [...value.split(/\s+/), value];
-  }).forEach((suggestion) => {
-    normalizedPrefixes(suggestion).forEach((normalizedSuggestion) => {
-      if (!suggestions.has(normalizedSuggestion)) {
-        suggestions.set(normalizedSuggestion, suggestion);
+    for (const suggestion of [...value.split(/\s+/), value]) {
+      for (const normalizedSuggestion of normalizedPrefixes(suggestion)) {
+        if (!suggestions.has(normalizedSuggestion)) {
+          suggestions.set(normalizedSuggestion, suggestion);
+        }
       }
-    });
-  });
+    }
+  }
 
   return Array.from(suggestions, ([normalizedSuggestion, suggestion], index) => ({
       id: `${item.beckenid}-${index}`,
