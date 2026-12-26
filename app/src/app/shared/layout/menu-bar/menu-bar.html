@@ -7,9 +7,7 @@
     [attr.aria-expanded]="isMenuOpen()"
     (click)="toggle()"
   >
-    <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path [attr.d]="isMenuOpen() ? 'M5 5l14 14M19 5L5 19' : 'M2 6h20M2 12h20M2 18h20'" />
-    </svg>
+    <app-icon [symbolId]="isMenuOpen() ? '#close' : '#menu'" />
   </button>
   @if (isMenuOpen()) {
   <nav id="main-menu" class="menu" aria-label="Hauptmenü">

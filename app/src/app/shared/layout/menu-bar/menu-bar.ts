@@ -1,12 +1,13 @@
 import { Component, ElementRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { IconComponent } from '../icon/icon';
 import { ExternalLinkDirective } from '../../directives/external-link';
 
 @Component({
   selector: 'app-menu-bar',
   templateUrl: './menu-bar.html',
   styleUrls: ['./menu-bar.scss'],
-  imports: [RouterLink, ExternalLinkDirective],
+  imports: [RouterLink, IconComponent, ExternalLinkDirective],
   host: {
     '(document:keydown.escape)': 'closeMenu()',
     '(document:click)': 'onDocumentClick($event)',
