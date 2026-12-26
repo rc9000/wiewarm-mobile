@@ -130,12 +130,33 @@ export class BadOverviewComponent {
     }
 
     // Sort (renders the list)
-    return sortItems(
+    const sorted = sortItems(
       list,
       this.listPreferences.sortField() as keyof BadItem,
       this.listPreferences.sortDirection(),
     );
+    // Readings from last summer say nothing about today.
+    return [
+      ...sorted.filter((item) => !isOlderThanOneMonth(item.date)),
+      ...sorted.filter((item) => isOlderThanOneMonth(item.date)),
+    ];
   });
+
+  /** The list in one or two parts: current readings, then older ones below a heading of their own. */
+  protected readonly listParts = computed(() => {
+    const items = this.filteredItems();
+    const split = items.findIndex((item) => isOlderThanOneMonth(item.date));
+    if (split <= 0) return [{ older: false, items }];
+    return [
+      { older: false, items: items.slice(0, split) },
+      { older: true, items: items.slice(split) },
+    ];
+  });
+
+  /** Above the list, out of the way while searching. */
+  protected readonly favorites = computed(() =>
+    this.isSearching() ? [] : this.favoriteService.favoriteItems(),
+  );
 
   /** The tapped station while it is listed, else the first search hit, the first favourite or the newest reading. */
   private readonly focusedItem = computed<BadItem | undefined>(() => {

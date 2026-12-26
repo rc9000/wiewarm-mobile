@@ -24,6 +24,19 @@ app-news-section {
   padding: $space-3 var(--page-inset) $space-2;
 }
 
+.favorites-heading,
+.older-heading {
+  margin: 0;
+  padding: $space-5 var(--page-inset) $space-3;
+  font: 800 $font-size-xl/1.2 $font-family-display;
+  letter-spacing: -0.035em;
+}
+
+.older-heading {
+  color: $color-text-muted;
+  font-weight: 500;
+}
+
 .station-list {
   scroll-margin-top: var(--app-header-height, 0px);
 }

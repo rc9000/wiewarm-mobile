@@ -19,6 +19,21 @@
   }
 
   <div #list class="station-list">
+  @if (favorites().length) {
+  <section class="favorites" aria-labelledby="favorites-heading">
+    <h2 id="favorites-heading" class="favorites-heading">Favoriten</h2>
+    <div class="rows" role="list">
+      @for (item of favorites(); track item.beckenid) {
+      <app-bad-item
+        [item]="item"
+        [favorite]="true"
+        [focused]="item.beckenid === hero()?.item?.beckenid"
+        (selected)="focus.beckenid.set(item.beckenid)"
+      ></app-bad-item>
+      }
+    </div>
+  </section>
+  }
   <div class="list-head">
     <h1 class="visually-hidden">{{ listHeading() }}</h1>
     <app-filter-sort-controls
@@ -36,8 +51,12 @@
     errorMsg="Temperaturen konnten nicht geladen werden."
   ></app-loading-error>
 
+  @for (part of listParts(); track part.older) {
+  @if (part.older) {
+  <h2 class="older-heading">Ältere Messungen</h2>
+  }
   <div class="rows" role="list">
-    @for (item of filteredItems(); track item.beckenid) {
+    @for (item of part.items; track item.beckenid) {
     <app-bad-item
       [item]="item"
       [favorite]="favoriteService.isFavorite(item)"
@@ -46,6 +65,7 @@
     ></app-bad-item>
     }
   </div>
+  }
   @if (!badResource.isLoading() && !badResource.error() &&
     filteredItems().length === 0 ) {
     <div class="status" role="status">
