@@ -12,7 +12,7 @@ import { IconComponent } from '../../../shared/layout/icon/icon';
 import { AuthService } from '../../../shared/services/auth/auth.service';
 import { StoryService } from '../../../shared/services/story.service';
 import { BadResourceService } from '../../../shared/services/bad.service';
-import { ErrorReporter } from '../../../shared/util/edit-error.util';
+import { ErrorReporter } from '../../../shared/services/error-reporter.service';
 import { NewsItemComponent } from './news-item/news-item';
 import { NewsEditorComponent } from './news-editor/news-editor';
 

@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { AuthService } from '../services/auth/auth.service';
-import { EditCredentialError } from '../services/bad.service';
-import { ToastService } from '../services/toast.service';
+import { AuthService } from './auth/auth.service';
+import { EditCredentialError } from './bad.service';
+import { ToastService } from './toast.service';
 
 /**
  * Reports a failed edit/save to the user.

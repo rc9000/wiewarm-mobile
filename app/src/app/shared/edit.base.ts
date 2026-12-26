@@ -1,6 +1,6 @@
 import { inject, signal } from '@angular/core';
 import { AuthService } from './services/auth/auth.service';
-import { ErrorReporter } from './util/edit-error.util';
+import { ErrorReporter } from './services/error-reporter.service';
 
 export abstract class EditBase {
   private readonly errorReporter = inject(ErrorReporter);
