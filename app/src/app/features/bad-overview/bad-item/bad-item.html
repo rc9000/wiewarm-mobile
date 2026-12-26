@@ -5,7 +5,6 @@
   [attr.aria-label]="label().title + ', ' + label().place + ' gross anzeigen'"
   (click)="selected.emit()"
 ></button>
-<span class="row-canton">{{ item().kanton | uppercase }}</span>
 <div class="row-text">
   <h2 class="row-title">
     <a [routerLink]="[item().badid_text]">{{ label().title }}</a>
@@ -13,9 +12,9 @@
     <app-icon class="row-favorite" symbolId="#favorite_on" label="Favorit" />
     }
   </h2>
-  <p class="row-place">{{ label().place }}</p>
+  <p class="row-place">{{ label().place }} @if (item().kanton) {<span class="row-canton">· {{ item().kanton | uppercase }}</span>}</p>
 </div>
 <div class="row-reading">
-  <data class="row-temp" [class.is-stale]="stale()" [value]="item().temp">{{ item().temp.toFixed(1) }}°</data>
+  <data class="row-temp" [class.is-stale]="stale()" [value]="item().temp">{{ temperature() }}</data>
   <time class="row-time" [attr.datetime]="item().date">{{ item().date_pretty }}</time>
 </div>
