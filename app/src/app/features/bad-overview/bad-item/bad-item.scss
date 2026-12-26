@@ -39,8 +39,8 @@
 .row-title {
   margin: 0;
   font-family: inherit;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-size: $font-size-name;
+  font-weight: $font-weight-name;
   line-height: 1.25;
   letter-spacing: -0.02em;
 
@@ -71,14 +71,11 @@
 
 .row-canton {
   color: $color-text-muted;
-  font-size: 0.875em;
-  font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
 .row-favorite {
   margin-left: $space-1;
-  font-size: 0.875rem;
+  font-size: $font-size-sm;
 }
 
 /* Clicks on text and temperature go to the button below. */
@@ -96,8 +93,8 @@
 
 .row-temp {
   display: block;
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: $font-size-reading;
+  font-weight: $font-weight-heading;
   line-height: 1.2;
   letter-spacing: -0.03em;
 }
@@ -105,7 +102,7 @@
 /* Black is current, grey is old. */
 .row-temp.is-stale {
   color: $color-text-muted;
-  font-weight: 500;
+  font-weight: $font-weight-normal;
 }
 
 /* Wide: one line per station, like a timetable. */

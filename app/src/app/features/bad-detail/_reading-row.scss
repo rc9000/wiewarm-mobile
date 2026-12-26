@@ -20,11 +20,11 @@ app-icon {
   gap: $space-1;
   overflow-wrap: anywhere;
 }
-.description strong { font-weight: 650; font-size: 1.125rem; line-height: 1.25; }
+.description strong { font-weight: $font-weight-name; font-size: $font-size-name; line-height: 1.25; }
 .reading, .temperature { text-align: end; }
 .temperature {
-  font-weight: 700;
-  font-size: clamp(1.5rem, 3cqi, 2rem);
+  font-weight: $font-weight-heading;
+  font-size: $font-size-reading;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   letter-spacing: -0.035em;

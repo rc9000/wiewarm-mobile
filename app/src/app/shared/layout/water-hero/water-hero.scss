@@ -22,8 +22,8 @@
   align-items: center;
   gap: $space-2;
   font-family: inherit;
-  font-size: clamp(1.5rem, 8cqi, 3rem);
-  font-weight: 800;
+  font-size: $font-size-hero-title;
+  font-weight: $font-weight-heading;
   line-height: 1.05;
   letter-spacing: -0.045em;
   overflow-wrap: anywhere;
@@ -43,7 +43,7 @@
 .hero-place {
   margin: 0.2em 0 0;
   color: $color-text-muted;
-  font-size: clamp(1rem, 3cqi, 1.25rem);
+  font-size: $font-size-place;
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
@@ -52,8 +52,6 @@
   margin-left: 0.15em;
   color: $color-text-muted;
   font-size: $font-size-sm;
-  font-weight: 600;
-  letter-spacing: 0.02em;
 }
 
 .hero-time {
@@ -73,7 +71,7 @@
   /* Digits carry a little space of their own on the left. */
   padding: calc(6.5cqi + 6.4cqi) 0 0 calc(var(--page-inset) - 0.03em);
   font-size: 36cqi;
-  font-weight: 900;
+  font-weight: $font-weight-number;
   line-height: 0;
   letter-spacing: -0.045em;
   white-space: nowrap;
@@ -133,7 +131,7 @@
   }
 
   .hero-title {
-    font-size: clamp(1.75rem, 5cqi - 0.5rem, 5.5rem);
+    font-size: $font-size-hero-title-wide;
   }
 
   /* The number takes about half the width whatever its digits, so long names keep whole words.

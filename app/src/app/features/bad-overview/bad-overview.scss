@@ -28,13 +28,13 @@ app-news-section {
 .older-heading {
   margin: 0;
   padding: $space-5 var(--page-inset) $space-3;
-  font: 800 $font-size-xl/1.2 $font-family-display;
+  font: $font-weight-heading $font-size-xl/1.2 $font-family-display;
   letter-spacing: -0.035em;
 }
 
 .older-heading {
   color: $color-text-muted;
-  font-weight: 500;
+  font-weight: $font-weight-normal;
 }
 
 .station-list {
@@ -51,7 +51,7 @@ app-news-section {
 
 .hero-favorite {
   flex: none;
-  font-size: 1.25rem;
+  font-size: $font-size-lg;
 }
 
 /* The hero scrolls away with the page, this strip keeps the number in reach. */
@@ -66,7 +66,7 @@ app-news-section {
   padding: $space-3 var(--page-inset) calc(#{$space-3} + env(safe-area-inset-bottom));
   border: 0;
   background: $color-water-pool-deep;
-  color: #fff;
+  color: $color-on-water;
   font-family: $font-family-display;
   cursor: pointer;
 
@@ -82,15 +82,15 @@ app-news-section {
 .mini-name {
   min-width: 0;
   overflow: hidden;
-  font-size: 1.125rem;
-  font-weight: 700;
+  font-size: $font-size-name;
+  font-weight: $font-weight-name;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .mini-temp {
-  font-size: 1.75rem;
-  font-weight: 900;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-number;
   line-height: 1;
   letter-spacing: -0.04em;
 }
@@ -116,7 +116,7 @@ app-news-section {
 
   strong {
     margin-left: $space-1;
-    font-weight: 800;
+    font-weight: $font-weight-heading;
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }

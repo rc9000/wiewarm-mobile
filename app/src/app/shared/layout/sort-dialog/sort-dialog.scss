@@ -18,7 +18,7 @@
   border: 0;
   background: none;
   color: $color-text-muted;
-  font: 500 1.125rem $font-family-display;
+  font: $font-weight-normal $font-size-name $font-family-display;
   cursor: pointer;
 
   &:hover,
@@ -27,7 +27,7 @@
   }
 
   &[aria-pressed="true"] {
-    font-weight: 800;
+    font-weight: $font-weight-heading;
   }
 }
 

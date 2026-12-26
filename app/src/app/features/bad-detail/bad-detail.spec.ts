@@ -50,7 +50,7 @@ describe('BadDetail layout', () => {
     const fixture = TestBed.createComponent(BadDetailComponent);
     fixture.detectChanges();
     const host: HTMLElement = fixture.nativeElement;
-    expect(host.querySelector('.station-status')?.textContent).toContain('Alle 2 Becken geschlossen');
+    expect(host.querySelector('.station-status')?.textContent?.trim()).toBe('Geschlossen');
     expect(host.querySelector('.station-reading')?.textContent).toContain('Stand 17.09.');
     expect(host.querySelector('.station-photo')?.getAttribute('alt')).toBe('Becken am Fluss');
     expect(host.querySelector('li')?.textContent).not.toContain('geschlossen');

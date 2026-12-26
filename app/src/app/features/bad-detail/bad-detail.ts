@@ -1,5 +1,6 @@
 import type { ResourceRef } from '@angular/core';
 import { Component, computed, effect, inject, signal } from '@angular/core';
+import { TitleCasePipe } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { IconComponent } from '../../shared/layout/icon/icon';
@@ -30,6 +31,7 @@ import { WeatherService } from '../../shared/services/weather.service';
     class: 'bad-detail',
   },
   imports: [
+    TitleCasePipe,
     RouterModule,
     LoadingErrorComponent,
     AddressItemComponent,

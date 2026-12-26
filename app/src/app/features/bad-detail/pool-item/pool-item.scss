@@ -13,6 +13,8 @@
 
 /* The star's touch area reaches into the row's padding instead of making the row higher. */
 app-favorite-button {
+  --favorite-icon-size: #{$font-size-name};
+
   flex: none;
   margin-block: -$space-3;
 }

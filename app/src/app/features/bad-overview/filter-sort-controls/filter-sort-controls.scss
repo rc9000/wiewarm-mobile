@@ -17,13 +17,13 @@
     border: 0;
     background: none;
     color: $color-text-muted;
-    font: 500 $font-size-xl/1.2 $font-family-display;
+    font: $font-weight-normal $font-size-xl/1.2 $font-family-display;
     letter-spacing: -0.035em;
     cursor: pointer;
 
     &[aria-pressed="true"] {
       color: $color-text;
-      font-weight: 800;
+      font-weight: $font-weight-heading;
     }
 
     &:hover {
@@ -41,7 +41,7 @@
   border: 0;
   background: none;
   color: $color-text;
-  font: 500 1rem $font-family-display;
+  font: $font-weight-normal $font-size-md $font-family-display;
   cursor: pointer;
 }
 

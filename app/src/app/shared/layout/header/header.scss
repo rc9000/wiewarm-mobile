@@ -93,8 +93,8 @@
 }
 
 .app-title {
-  font-size: 1.375rem;
-  font-weight: 800;
+  font-size: $font-size-menu;
+  font-weight: $font-weight-heading;
   letter-spacing: -0.045em;
 }
 
@@ -118,7 +118,7 @@
 
   .search-icon {
     flex: none;
-    font-size: 1.375rem;
+    font-size: $font-size-menu;
   }
 
   input {
@@ -130,12 +130,12 @@
     outline: 0;
     background: none;
     color: $color-text;
-    font: 700 1.375rem $font-family-display;
+    font: $font-weight-name $font-size-menu $font-family-display;
     letter-spacing: -0.035em;
 
     &::placeholder {
       color: $color-text-muted;
-      font-weight: 400;
+      font-weight: $font-weight-regular;
       opacity: 1;
     }
   }

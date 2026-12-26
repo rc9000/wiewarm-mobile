@@ -15,10 +15,10 @@
             <app-favorite-button [item]="item" />
           }
         </div>
-        <p>{{ station.ort }} @if (kanton(); as canton) { · {{ canton }} }</p>
+        <p>{{ station.ort }} @if (kanton(); as canton) { <span class="station-canton">· {{ canton }}</span> }</p>
         @if (commonStatus(); as status) {
           <p class="station-status"><app-icon [symbolId]="status === 'geschlossen' ? '#block' : '#water'" />
-            {{ pools().length === 1 ? 'Becken' : 'Alle ' + pools().length + ' Becken' }} {{ status }}
+            {{ status | titlecase }}
           </p>
         }
         @if (waterReading(); as reading) {

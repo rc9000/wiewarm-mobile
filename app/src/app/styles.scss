@@ -43,6 +43,7 @@
   --color-water-river: #1c918f;
   --color-water-river-deep: #0b6465;
   --color-water-lake: #0d4aa0;
+  --color-on-water: #ffffff;
 
   // States
   --color-error: #b42318;
@@ -107,7 +108,7 @@ body.dark-mode {
 h1 {
   font-size: $font-size-xl;
   font-family: $font-family-display;
-  font-weight: 800;
+  font-weight: $font-weight-heading;
   letter-spacing: -0.035em;
   margin-bottom: $space-3;
 }
@@ -115,7 +116,7 @@ h1 {
 h2 {
   font-size: $font-size-lg;
   font-family: $font-family-display;
-  font-weight: 800;
+  font-weight: $font-weight-heading;
   letter-spacing: -0.035em;
 }
 

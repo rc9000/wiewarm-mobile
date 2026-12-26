@@ -29,6 +29,7 @@ $color-water-pool-deep: var(--color-water-pool-deep) !default;
 $color-water-river: var(--color-water-river) !default;
 $color-water-river-deep: var(--color-water-river-deep) !default;
 $color-water-lake: var(--color-water-lake) !default;
+$color-on-water: var(--color-on-water) !default;
 
 // Semantic states
 $color-error: var(--color-error) !default;
@@ -46,8 +47,12 @@ $font-family-base: $font-family-display !default;
 $font-size-base: 1rem !default; // 16px
 $line-height-base: 1.5 !default;
 
+$font-weight-regular: 400 !default; // placeholders
 $font-weight-normal: 500 !default;
 $font-weight-bold: 600 !default;
+$font-weight-name: 700 !default; // baths, basins, menu
+$font-weight-heading: 800 !default; // titles and readings in lists
+$font-weight-number: 900 !default; // the one big number
 
 // Type Scale (Using design tokens from _responsive.scss)
 $font-size-sm: var(--font-size-sm) !default; 
@@ -57,6 +62,17 @@ $font-size-xl: var(--font-size-xl) !default;
 $font-size-xxl: var(--font-size-xxl) !default;
 
 $font-size-responsive-md: var(--font-size-responsive-md) !default;
+
+// Type by role. cqi follows the width of the hero or the detail page.
+// The hero's own number is sized in water-hero.scss, where it has to meet the waterline.
+$font-size-name: 1.125rem !default; // bath or basin in a list
+$font-size-menu: 1.375rem !default; // app title, menu, search
+$font-size-place: clamp(1rem, 3cqi, 1.25rem) !default;
+$font-size-reading: 1.5rem !default; // temperature in a row
+$font-size-hero-title: clamp(1.5rem, 8cqi, 3rem) !default;
+$font-size-hero-title-wide: clamp(1.75rem, 5cqi - 0.5rem, 5.5rem) !default;
+$font-size-station-title: clamp(2rem, 6cqi, 4.25rem) !default;
+$font-size-station-reading: clamp(3rem, 7cqi, 6.5rem) !default;
 
 // Spacing (0.25rem Schritte)
 $space-0: 0 !default;

@@ -8,7 +8,7 @@
 .favorite-button {
   @include icon-button;
 
-  font-size: 1.5rem;
+  font-size: var(--favorite-icon-size, 1.5rem);
 
   &:disabled {
     cursor: default;
