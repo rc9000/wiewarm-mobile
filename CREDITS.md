@@ -6,3 +6,4 @@
 | waves.png   | [wiewarm assets](https://www.wiewarm.ch/)       | CC BY-SA 3.0 | Public Domain                  |
 | wappen      | [swiss-flags](github.com/ylerjen/swiss-flags)   | MIT licence  |                                |
 | Englebert   | [Englebert](https://fonts.google.com/specimen/Englebert)       | SIL Open Font License 1.1      |
+| Geist       | [Geist](https://fonts.google.com/specimen/Geist)               | SIL Open Font License 1.1      |

@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import type { AfterViewInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { IconComponent } from '../icon/icon';
 import { AuthDialogComponent } from '../auth-dialog/auth-dialog';
 import { MenuBarComponent } from '../menu-bar/menu-bar';
@@ -16,7 +17,7 @@ import { AuthService } from '../../services/auth/auth.service';
   selector: 'header[app-header]',
   templateUrl: './header.html',
   styleUrls: ['./header.scss'],
-  imports: [IconComponent, MenuBarComponent, AuthDialogComponent],
+  imports: [RouterLink, IconComponent, MenuBarComponent, AuthDialogComponent],
   host: {
     role: 'banner', // a11y: Landmark
     class: 'app-header',

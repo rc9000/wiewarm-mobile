@@ -1,0 +1,114 @@
+@use "../../../../assets/styles/variables" as *;
+
+/* All sizes follow the element's own width, so it works across a phone and in a desktop column. */
+:host {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  overflow: hidden;
+  background: $color-surface;
+  color: $color-text;
+  font-family: $font-family-display;
+}
+
+.hero-head {
+  position: relative;
+  padding: 5cqi 5cqi 0;
+}
+
+.hero-title {
+  margin: 0;
+  padding-right: 3rem;
+  font-family: inherit;
+  font-size: clamp(1.5rem, 8cqi, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.12em;
+    }
+  }
+}
+
+.hero-place {
+  margin: 0.2em 0 0;
+  font-size: clamp(1rem, 4.6cqi, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.hero-time {
+  display: block;
+  margin-top: 0.35em;
+  color: $color-text-muted;
+  font-size: clamp(0.8125rem, 3.4cqi, 1rem);
+  font-variant-numeric: tabular-nums;
+
+  &.is-stale {
+    color: $color-error;
+  }
+}
+
+/* The strut is as high as the digits and has no line-height around it, so the box ends exactly on the baseline.
+   That puts the digits on the waterline in every browser, whatever the font's own ascent and descent. */
+.hero-number {
+  display: block;
+  padding: 5cqi 4cqi 0;
+  font-size: min(36cqi, 21rem);
+  font-weight: 900;
+  line-height: 0;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+
+  &::before {
+    display: inline-block;
+    height: 0.71em;
+    content: "";
+  }
+}
+
+/* The flat colour shows before the first frame and wherever WebGL is missing. */
+.hero-water {
+  position: relative;
+  /* Overlaps by a pixel, so rounding never leaves a gap below the digits. */
+  margin-top: -1px;
+  flex: 1 0 min(40cqi, 21rem);
+  min-height: min(40cqi, 21rem);
+  background: #1ab0cc;
+
+  &[data-kind="river"] {
+    background: #00806f;
+  }
+
+  &[data-kind="lake"] {
+    background: #0d4aa0;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

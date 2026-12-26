@@ -1,165 +1,109 @@
 @use "../../../../assets/styles/variables" as *;
-@use "../../../../assets/styles/mixins" as *;
 
 :host {
-  display: block;
-
-  &:first-child {
-    .accordion-header {
-      border-top-left-radius: calc(#{$radius-l} - 2px);
-      border-top-right-radius: calc(#{$radius-l} - 2px);
-    }
-  }
-
-  &:last-child {
-    .accordion-header[aria-expanded="false"],
-    .accordion-body {
-      border-bottom-left-radius: calc(#{$radius-l} - 2px);
-      border-bottom-right-radius: calc(#{$radius-l} - 2px);
-    }
-  }
-
-  &:nth-child(even) {
-    .accordion-header,
-    .accordion-body {
-      background: $color-surface-alt;
-    }
-  }
-}
-
-.accordion-header {
+  position: relative;
   display: flex;
-  justify-content: space-between;
-
-  font-family: $font-family-englebert;
-  width: 100%;
-  box-sizing: border-box;
-  min-height: $row-height-md;
-  border: none;
   align-items: center;
-  padding: 0 $space-4;
-  text-align: left;
-  transition:
-    background $transition-fast,
-    box-shadow $transition-fast,
-    transform $transition-fast;
-
-  .kanton-wappen {
-    vertical-align: middle;
-    margin-left: 0.25em;
-  }
+  justify-content: space-between;
+  gap: $space-4;
+  min-height: 4rem;
+  padding: $space-2 $space-3;
+  border-bottom: 1px solid color-mix(in srgb, #{$color-text} 22%, transparent);
+  font-family: $font-family-display;
 
   &:hover {
-    cursor: pointer;
-    background: var(--color-surface-alt);
+    background: $color-surface-hover;
   }
+
+  &.is-focused {
+    background: $color-text;
+    color: $color-surface;
+  }
+}
+
+/* Covers the row; the name lies above it as a link of its own. */
+.row-select {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 
   &:focus-visible {
-    cursor: pointer;
-    background: var(--color-surface-alt);
-    outline: none;
-    box-shadow: inset 0 0 0 2px $color-secondary;
-  }
-
-  .accordion-header-left {
-    @include flex-column;
-    font-size: $font-size-lg;
-    align-items: baseline;
-
-    .accordion-header-title {
-      font-weight: $font-weight-bold;
-      line-height: 1.4;
-      margin-bottom: $space-1;
-    }
-  }
-
-  .accordion-header-right {
-    display: flex;
-    font-size: $font-size-xl;
+    outline: 3px solid $color-secondary;
+    outline-offset: -3px;
   }
 }
 
-:host:nth-child(even) .accordion-header:hover,
-:host:nth-child(even) .accordion-header:focus-visible {
-  background: var(--color-bg);
+.row-text {
+  min-width: 0;
 }
 
-@media (min-width: $breakpoint-md) {
-  .accordion-header {
-    min-height: $row-height-sm;
-    padding: $space-2 $space-4;
-    .accordion-header-left {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: $space-3;
+.row-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 
-      .accordion-header-title {
-        margin: 0;
-      }
+  a {
+    position: relative;
+    display: inline-block;
+    padding: $space-1 0;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      text-decoration-color: currentColor;
     }
   }
 }
 
-.accordion-body {
-  display: flex;
-  justify-content: space-between;
-
-  font-family: $font-family-englebert;
-  padding-left: $space-4;
-  padding-right: $space-4;
-  background: $color-surface-hover;
-  line-height: 1.5;
-
-  .accordion-body-left {
-    @include flex-column;
-
-    .detail-link {
-      text-decoration: none;
-      align-self: flex-start;
-      margin-bottom: $space-2;
-      .detail-text {
-        color: $color-link;
-        text-decoration: underline;
-        text-underline-offset: $text-underline-offset;
-        @include hover-link;
-      }
-    }
-  }
-  .accordion-body-right {
-    display: flex;
-    align-items: center;
-  }
+.row-place,
+.row-time {
+  margin: 0;
+  color: $color-text-muted;
+  font-size: $font-size-sm;
+  line-height: 1.3;
 }
 
-// Temperature
-.temp-label {
-  display: flex;
-  align-items: center;
-  gap: $space-2;
-  font-size: $font-size-xl;
+.kanton-wappen {
+  display: inline-block;
+  margin-left: $space-1;
+  vertical-align: -0.1em;
 }
 
-.temp-dot {
-  @include stripe-effect;
-  width: 0.85rem;
-  height: 0.85rem;
-  border-radius: 50%;
-  background-color: #0098d8;
+/* Clicks on text and temperature go to the button below. */
+.row-place,
+.row-reading {
+  pointer-events: none;
 }
 
-// temparature color-codes
-@each $name, $color in $temp-colors {
-  .temp-#{$name},
-  .favorite-temp.temp-#{$name} {
-    color: $color;
-  }
-
-  .temp-dot.temp-#{$name} {
-    background-color: $color;
-  }
+.row-reading {
+  flex: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-.label-stale-date {
-  color: $color-accent !important;
+.row-temp {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* Black is current, grey is old. */
+.row-temp.is-stale {
+  color: $color-text-muted;
+  font-weight: 500;
+}
+
+:host(.is-focused) :is(.row-place, .row-time, .row-temp) {
+  color: inherit;
 }

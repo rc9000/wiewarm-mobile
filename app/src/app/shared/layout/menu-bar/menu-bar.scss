@@ -1,60 +1,76 @@
 @use "../../../../assets/styles/variables" as *;
-@use "../../../../assets/styles/mixins" as *;
-@use "../../../../assets/styles/dialog" as dialog;
 
 .menu-bar {
   position: relative;
 }
 
 .menu-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: -$space-2;
+  padding: 0;
+  border: 0;
   background: none;
-  border: none;
-  font-size: $font-size-lg;
   color: $color-text;
   cursor: pointer;
-  padding-inline-start: 0;
-  padding-inline-end: 0;
-  padding-bottom: 0.1em;
-  
-  border-bottom: 2px solid transparent;
-  &:hover {
-    border-bottom: 2px solid currentColor;
+
+  &:focus-visible {
+    outline: 3px solid $color-secondary;
+    outline-offset: -3px;
   }
+}
+
+.waves {
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
 }
 
 .menu {
   position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  background: $color-surface;
-  border: 1px solid $color-border;
-  border-radius: $radius-l;
-  box-shadow: $shadow-md;
-  min-width: auto;
-  padding: $space-2;
   z-index: 1000;
+  top: calc(100% + #{$space-2});
+  left: -$space-3;
+  width: 100vw;
+  border-bottom: 2px solid $color-text;
+  background: $color-surface;
+  font-family: $font-family-display;
 
-  background-color: var(--color-bg);
-  background-image: url("/assets/img/wav-bg.svg");
-  background-repeat: repeat;
-  background-size: auto;
+  @media (min-width: $breakpoint-md) {
+    width: 50vw;
+    border-right: 1px solid $color-text;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    border-top: 1px solid color-mix(in srgb, #{$color-text} 22%, transparent);
+  }
 
   a {
-    @include dialog.dialog-link;
-    color: $color-text;
-    padding: $space-1 $space-2;
     display: block;
-    margin: 0 $space-2;
-    font-family: $font-family-englebert;
+    padding: $space-4 $space-3;
+    color: $color-text;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-decoration: none;
 
-    &:hover {
-      padding: $space-1 $space-2;
-      border-radius: $radius-md;
-      color: $color-primary;
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      background: $color-text;
+      color: $color-surface;
     }
   }
 }

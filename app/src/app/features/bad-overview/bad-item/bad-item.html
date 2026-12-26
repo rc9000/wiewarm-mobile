@@ -1,64 +1,28 @@
-<cdk-accordion-item cdk-accordion-item #accItem="cdkAccordionItem">
-  <button
-    [attr.id]="'acc-header-' + index"
-    class="accordion-header"
-    (click)="accItem.toggle()"
-    type="button"
-    [attr.aria-expanded]="accItem.expanded"
-    [attr.aria-controls]="'acc-body-' + index"
-  >
-    <span class="accordion-header-left">
-      <h2 class="accordion-header-title">{{ item().becken }}</h2>
-      <span class="accordion-header-subtitle">
-        {{ item().plz ? item().plz + ' ' : '' }}{{ item().ort }}
-        @if(item().kanton) {
-        <img
-          class="kanton-wappen"
-          [ngSrc]="'assets/img/wappen/' + (item().kanton | lowercase) + '.svg'"
-          [attr.alt]="(item().kanton | titlecase) + ' Wappen'"
-          width="15"
-          height="18"
-        />
-        <!-- ToDo: use sprite -->
-        }
-      </span>
-    </span>
-    <span class="accordion-header-right">
-      <span class="temp-label">
-        <span class="temp-dot" [temperature]="item().temp"></span>
-        {{ item().temp != null ? item().temp + ' °C' : '—' }}
-      </span>
-    </span>
-  </button>
-  @if(accItem.expanded) {
-  <div
-    [attr.id]="'acc-body-' + index"
-    class="accordion-body"
-    role="region"
-    [attr.aria-labelledby]="'acc-header-' + index"
-    [@expandCollapse]
-  >
-    <div class="accordion-body-left">
-      <p>
-        <span class="detail-title"
-          ><span aria-hidden="true">• </span>{{ item().bad }}</span
-        >
-      </p>
-      <p
-        class="time-label"
-        [class.label-stale-date]="isOlderThanOneMonth(item().date || null)"
-      >
-        <span aria-hidden="true">• </span>
-        Zuletzt aktualisiert {{ item().date_pretty }}
-      </p>
-      <a class="detail-link" [routerLink]="[item().badid_text]">
-        <span aria-hidden="true">• </span
-        ><span class="detail-text">mehr..</span></a
-      >
-    </div>
-    <div class="accordion-body-right">
-      <app-favorite-button [item]="item()" />
-    </div>
-  </div>
-  }
-</cdk-accordion-item>
+<button
+  type="button"
+  class="row-select"
+  [attr.aria-pressed]="focused()"
+  [attr.aria-label]="label().title + ', ' + label().place + ' gross anzeigen'"
+  (click)="selected.emit()"
+></button>
+<div class="row-text">
+  <h2 class="row-title">
+    <a [routerLink]="[item().badid_text]">{{ label().title }}</a>
+  </h2>
+  <p class="row-place">
+    {{ label().place }}
+    @if (item().kanton) {
+    <img
+      class="kanton-wappen"
+      [ngSrc]="'assets/img/wappen/' + (item().kanton | lowercase) + '.svg'"
+      [attr.alt]="'Kanton ' + (item().kanton | uppercase)"
+      width="12"
+      height="14"
+    />
+    }
+  </p>
+</div>
+<div class="row-reading">
+  <data class="row-temp" [class.is-stale]="stale()" [value]="item().temp">{{ item().temp.toFixed(1) }}°</data>
+  <time class="row-time" [attr.datetime]="item().date">{{ item().date_pretty }}</time>
+</div>

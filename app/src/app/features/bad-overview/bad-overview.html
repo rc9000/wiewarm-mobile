@@ -1,15 +1,24 @@
 <div class="item-viewport">
+  <div class="stations">
+  @if (hero(); as station) {
+  <app-water-hero
+    #heroElement
+    class="station-hero"
+    [name]="station.title"
+    [place]="station.place"
+    [measured]="station.item.date_pretty"
+    [date]="station.item.date"
+    [stale]="station.stale"
+    [temperature]="station.item.temp"
+    [kind]="station.kind"
+    [link]="'/' + station.item.badid_text"
+  >
+    <app-favorite-button class="hero-favorite" [item]="station.item" />
+  </app-water-hero>
+  }
+
+  <div class="station-list">
   <div class="bad-overview-header">
-    @if (favorites().length) {
-    <section class="favorites-section" aria-labelledby="favorites-heading">
-      <h2 id="favorites-heading" class="section-title">Favoriten</h2>
-
-      @for (fav of favorites(); track fav.beckenid) {
-      <article app-favorite-item [favorite]="fav"></article>
-      }
-    </section>
-    }
-
     <section
       class="temperatures-section"
       aria-labelledby="temperatures-heading"
@@ -53,14 +62,16 @@
     errorMsg="Temperaturen konnten nicht geladen werden."
   ></app-loading-error>
 
-  <div
-    class="accordion"
-    [class.has-content]="filteredItems().length > 0"
-    cdkAccordion
-  >
-    @for (item of filteredItems(); track item.beckenid; let i = $index) {
-    <app-bad-item [item]="item" [index]="i"></app-bad-item>
-    } @if ( !badResource.isLoading() && !badResource.error() &&
+  <div class="rows" role="list">
+    @for (item of filteredItems(); track item.beckenid) {
+    <app-bad-item
+      [item]="item"
+      [focused]="item.beckenid === hero()?.item?.beckenid"
+      (selected)="focus.beckenid.set(item.beckenid)"
+    ></app-bad-item>
+    }
+  </div>
+  @if (!badResource.isLoading() && !badResource.error() &&
     filteredItems().length === 0 ) {
     <div class="status" role="status">
       <span aria-hidden="true">&#128533;</span>
@@ -78,6 +89,20 @@
     </div>
     }
   </div>
+  </div>
   <app-news-section />
   <app-impressions-section />
 </div>
+
+@if (hero(); as station) { @if (!heroVisible()) {
+<button
+  type="button"
+  class="mini-hero"
+  [attr.data-kind]="station.kind"
+  [attr.aria-label]="'Nach oben zu ' + station.title"
+  (click)="scrollToHero()"
+>
+  <span class="mini-name">{{ station.title }}</span>
+  <span class="mini-temp">{{ station.item.temp.toFixed(1) }}°</span>
+</button>
+} }

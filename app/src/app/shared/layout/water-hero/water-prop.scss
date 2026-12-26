@@ -1,0 +1,10 @@
+:host { display: contents; }
+.water-prop { position: absolute; display: block; overflow: visible; animation: water-prop-in .5s ease-out both; }
+.water-prop-river { width: min(42cqi, 20rem); left: 36%; top: 40%; }
+.water-prop-lake { width: min(11cqi, 5.5rem); left: 13%; top: 32%; }
+.water-prop-pool { width: 100%; height: min(4.6cqi, 2.4rem); left: 0; bottom: 15%; }
+.water-prop-bob { animation: water-prop-bob 4.5s ease-in-out infinite alternate; }
+@keyframes water-prop-in { from { opacity: 0; } }
+@keyframes water-prop-bob { from { transform: translateY(-2%) rotate(-1.2deg); } to { transform: translateY(3%) rotate(1.2deg); } }
+.water-prop-bob { transform-box: fill-box; transform-origin: 50% 80%; }
+@media (prefers-reduced-motion: reduce) { .water-prop, .water-prop-bob { animation: none; } }

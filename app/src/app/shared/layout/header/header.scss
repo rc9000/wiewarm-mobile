@@ -20,32 +20,20 @@
   @include flex-between;
   padding: $space-2 $space-3;
   background: $color-surface;
-  box-shadow: $shadow-sm;
+  border-bottom: 1px solid $color-text;
 
   .branding {
     display: flex;
     align-items: center;
     gap: $space-2;
 
-    .app-icon {
-      width: 2.5rem;
-      height: 2.5rem;
-    }
-
-    .brand-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
-      user-select: none;
-      font-family: $font-family-englebert;
-    }
-
     .app-title {
-      margin: 0;
-      font-size: $font-size-lg;
-      font-family: $font-family-englebert;
+      font-family: $font-family-display;
+      font-size: 1.375rem;
+      font-weight: 800;
+      letter-spacing: -0.045em;
       color: $color-text;
-      user-select: none;
+      text-decoration: none;
     }
   }
 

@@ -3,16 +3,9 @@
 } }
 
 <div class="header-content">
-  <div class="branding" aria-label="App Icon und Name">
-    <img
-      class="app-icon"
-      src="assets/img/sonne.svg"
-      alt="Icon lachende Sonne"
-    />
-    <div class="brand-copy" aria-hidden="true">
-      <span class="app-title">{{ title }}</span>
-    </div>
+  <div class="branding">
     <app-menu-bar />
+    <a class="app-title" routerLink="/" aria-label="wiewarm.ch Startseite">{{ title }}</a>
   </div>
   <div class="header-actions">
     <button

@@ -1,0 +1,267 @@
+import type { WaterKind } from './water-kind.util';
+
+/** One character of the big number: where it starts, relative to the canvas, in CSS pixels. */
+export interface ReflectedGlyph { char: string; x: number }
+export interface Reflection {
+  glyphs: ReflectedGlyph[];
+  font: string;
+  fontSize: number;
+  /** True when the number itself is light (dark mode), so its reflection is light too. */
+  light: boolean;
+}
+
+export interface WaterRenderer {
+  /** Shows another number or water. The reflection ripples unless this is the first call. */
+  show(kind: WaterKind, reflection: Reflection): void;
+  /** Redraws the same content after a size change, without a ripple. */
+  resize(reflection: Reflection): void;
+  destroy(): void;
+}
+
+const kindIndex: Record<WaterKind, number> = { river: 0, lake: 1, pool: 2 };
+/** Part of the font size the reflection covers below the baseline: the digits plus a little room for the waves. */
+const TEXTURE_HEIGHT = 0.8;
+const RIPPLE_SECONDS = 1.3;
+const FRAME_MS = 1000 / 30;
+
+const vertexSource = `#version 300 es
+in vec2 position;
+void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
+
+// Water seen at a shallow angle, reduced to a few flat tones like a screen print.
+const fragmentSource = `#version 300 es
+precision highp float;
+uniform vec2 uSize;      // canvas in device pixels
+uniform float uTime;
+uniform float uRipple;   // 1 right after a change, 0 when calm
+uniform float uFrom, uTo, uBlend;
+uniform float uLight;     // 1 for a light number on a dark page
+uniform float uTextHeight; // height of the number's texture relative to the canvas height
+uniform sampler2D uText;
+out vec4 outColor;
+
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+vec2 hash2(vec2 p) { return vec2(hash(p), hash(p + 17.17)); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+// A hard edge that stays smooth at any pixel density.
+float edge(float level, float value) { float w = max(fwidth(value), 1e-4) * .75; return smoothstep(level - w, level + w, value); }
+float waves(vec2 p, float t) {
+  return noise(p + vec2(t, 0.0)) * .5
+    + noise(mat2(.8, .6, -.6, .8) * p * 2.1 - vec2(t * .7, t * .3)) * .32
+    + noise(mat2(.8, -.6, .6, .8) * p * 4.3 + vec2(t * .5, -t * .6)) * .18;
+}
+// Distance to the border between moving cells: the net of light on a pool floor.
+float lightNet(vec2 p, float t) {
+  vec2 cell = floor(p), f = fract(p);
+  float first = 8.0, second = 8.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+    vec2 o = vec2(x, y);
+    vec2 h = hash2(cell + o);
+    float d = length(o + .5 + .4 * sin(t + 6.283 * h) - f);
+    if (d < first) { second = first; first = d; } else if (d < second) second = d;
+  }
+  return second - first;
+}
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
+  vec2 q = vec2((px.x - uSize.x * .5) / uSize.y, px.y / uSize.y); // q.y: 0 at the number, 1 at the bottom
+  float far = 1.0 / (.42 + q.y);
+  vec2 plane = vec2(q.x * far, far * 2.4) * 3.0;
+  float t = uTime;
+
+  // The new water takes over in patches.
+  float kind = uBlend >= 1.0 || noise(q * 7.0) < uBlend * 1.1 - .05 ? uTo : uFrom;
+
+  vec3 color, ink;
+  float glint = 0.0;
+  if (kind < .5) {
+    vec2 p = plane * vec2(.75, 1.25);
+    p.y += noise(p * .6 - vec2(t * .35, 0)) * 1.2;
+    float w = waves(p, -t * .55);
+    color = vec3(.0, .43, .37);
+    color = mix(color, vec3(.0, .54, .46), edge(.43, w));
+    color = mix(color, vec3(.07, .66, .56), edge(.56, w));
+    glint = edge(.71, w);
+    color = mix(color, vec3(.56, .88, .79), glint);
+    color = mix(color, vec3(.0, .33, .30), 1.0 - edge(.31, w));
+    ink = vec3(.0, .14, .13);
+  } else if (kind < 1.5) {
+    vec2 p = plane * vec2(.8, 1.7);
+    float w = waves(p, t * .16);
+    color = vec3(.03, .24, .56);
+    color = mix(color, vec3(.05, .32, .69), edge(.47, w));
+    color = mix(color, vec3(.12, .43, .80), edge(.62, w));
+    glint = edge(.76, w);
+    color = mix(color, vec3(.72, .87, .98), glint);
+    color = mix(color, vec3(.02, .17, .43), 1.0 - edge(.35, w));
+    ink = vec3(.01, .06, .19);
+  } else {
+    vec2 bend = vec2(noise(plane * 1.3 + t * .3), noise(plane * 1.3 + 9.0 - t * .25)) - .5;
+    vec2 floorPos = plane + bend * .55;
+    color = vec3(.10, .69, .80);
+    color = mix(color, vec3(.21, .77, .86), edge(.5, waves(plane * .7, t * .2)));
+    vec2 tile = (plane + bend * .3) * .95;
+    vec2 grid = abs(fract(tile) - .5);
+    vec2 gw = fwidth(tile);
+    float joints = max(smoothstep(.465 - gw.x, .465 + gw.x, grid.x), smoothstep(.465 - gw.y, .465 + gw.y, grid.y));
+    color = mix(color, vec3(.02, .47, .63), joints * .9);
+    float net = lightNet(floorPos * .8 + bend, t * .55);
+    color = mix(color, vec3(.52, .91, .94), 1.0 - edge(.10, net));
+    glint = 1.0 - edge(.032, net);
+    color = mix(color, vec3(.93, 1.0, 1.0), glint);
+    ink = vec3(.0, .20, .29);
+  }
+
+  // The number, mirrored at the waterline: sharp where it touches, sliced by the waves further down.
+  float speed = kind < .5 ? .9 : .4;
+  float strength = (kind < .5 ? .15 : kind < 1.5 ? .085 : .10) + uRipple * .22;
+  vec2 slice = vec2(q.x * 2.2, far * 13.0);
+  float sway = noise(slice + vec2(t * speed, t * speed * .6 + uRipple * 5.0)) - .5
+    + (noise(slice * vec2(1.7, 2.3) - vec2(0, t * speed)) - .5) * .6;
+  float reach = smoothstep(.0, .5, q.y);
+  vec2 at = vec2(q.x + sway * strength * (.12 + reach), q.y * 1.12 + sway * .05 * reach);
+  vec2 uv = vec2(at.x * uSize.y / uSize.x + .5, at.y / uTextHeight);
+  float number = uv.y < 1.0 && uv.x > 0.0 && uv.x < 1.0 ? textureLod(uText, uv, 0.0).a : 0.0;
+  number = smoothstep(.35, .65, number);
+  float gaps = edge(.18 + reach * .30 + uRipple * .12, noise(vec2(q.x * 5.0, far * 17.0) + vec2(t * speed * .5, -t * speed)));
+  number *= mix(1.0, gaps, smoothstep(.03, .14, q.y));
+  ink = mix(ink, color * .25 + .72, uLight);
+  outColor = vec4(mix(color, ink, number * (1.0 - glint * .8) * .9), 1.0);
+}`;
+
+function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
+  const shader = gl.createShader(type);
+  if (!shader) return null;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  return shader;
+}
+
+/** Draws the water below the big number. Returns null without WebGL 2; the caller then keeps its flat colour. */
+export function createWaterRenderer(canvas: HTMLCanvasElement, options: { still: boolean }): WaterRenderer | null {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  const program = gl?.createProgram();
+  if (!gl || !program) return null;
+  const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource);
+  const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
+  if (!vertex || !fragment) return null;
+  gl.attachShader(program, vertex);
+  gl.attachShader(program, fragment);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    if (!gl.isContextLost()) console.warn('Water shader failed', gl.getShaderInfoLog(fragment) || gl.getProgramInfoLog(program));
+    return null;
+  }
+  gl.useProgram(program);
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const position = gl.getAttribLocation(program, 'position');
+  gl.enableVertexAttribArray(position);
+  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  for (const [name, value] of [
+    [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+    [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+  ]) gl.texParameteri(gl.TEXTURE_2D, name, value);
+
+  const uniform = (name: string) => gl.getUniformLocation(program, name);
+  const uniforms = {
+    size: uniform('uSize'), time: uniform('uTime'), ripple: uniform('uRipple'), from: uniform('uFrom'),
+    to: uniform('uTo'), blend: uniform('uBlend'), textHeight: uniform('uTextHeight'), light: uniform('uLight'),
+  };
+  const ink = document.createElement('canvas');
+
+  let from = 0;
+  let to = 0;
+  let shown = false;
+  let changedAt = -Infinity;
+  let frame = 0;
+  let lastDraw = 0;
+  let visible = true;
+
+  function draw(now: number) {
+    if (!gl) return;
+    const age = (now - changedAt) / 1000;
+    const calm = Math.min(1, Math.max(0, age / RIPPLE_SECONDS));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.uniform2f(uniforms.size, canvas.width, canvas.height);
+    // Wrapped, so the noise keeps its precision on tabs that stay open for days.
+    gl.uniform1f(uniforms.time, options.still ? 4 : (now / 1000) % 3600);
+    gl.uniform1f(uniforms.ripple, options.still ? 0 : (1 - calm) ** 2);
+    gl.uniform1f(uniforms.from, from);
+    gl.uniform1f(uniforms.to, to);
+    gl.uniform1f(uniforms.blend, options.still ? 1 : Math.min(1, age / 0.5));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function tick(now: number) {
+    frame = requestAnimationFrame(tick);
+    if (now - lastDraw < FRAME_MS - 2) return;
+    lastDraw = now;
+    draw(now);
+  }
+
+  function refresh() {
+    cancelAnimationFrame(frame);
+    if (!shown) return;
+    if (options.still) draw(performance.now());
+    else if (visible) frame = requestAnimationFrame(tick);
+  }
+
+  function upload({ glyphs, font, fontSize, light }: Reflection) {
+    if (!gl) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+    canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+    ink.width = canvas.width;
+    ink.height = Math.max(1, Math.round(fontSize * TEXTURE_HEIGHT * ratio));
+    const context = ink.getContext('2d');
+    if (!context) return;
+    // Mirrored: the baseline sits on the top edge and the digits hang down from it.
+    context.setTransform(ratio, 0, 0, -ratio, 0, 0);
+    context.font = font;
+    for (const { char, x } of glyphs) context.fillText(char, x, 0);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ink);
+    gl.uniform1f(uniforms.textHeight, ink.height / canvas.height);
+    gl.uniform1f(uniforms.light, light ? 1 : 0);
+  }
+
+  // No work while the number is scrolled out of view; hidden tabs already pause requestAnimationFrame.
+  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); });
+  observer.observe(canvas);
+
+  return {
+    show(kind, reflection) {
+      upload(reflection);
+      from = shown ? to : kindIndex[kind];
+      to = kindIndex[kind];
+      if (shown) changedAt = performance.now();
+      shown = true;
+      refresh();
+    },
+    resize(reflection) {
+      if (!shown) return;
+      upload(reflection);
+      // Setting the size clears the canvas; draw at once instead of flashing until the next frame.
+      draw(performance.now());
+    },
+    destroy() {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vertex);
+      gl.deleteShader(fragment);
+    },
+  };
+}

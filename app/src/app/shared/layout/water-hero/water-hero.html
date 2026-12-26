@@ -1,0 +1,13 @@
+<div class="hero-head">
+  <h2 class="hero-title">
+    <a [routerLink]="link()">{{ name() }}</a>
+  </h2>
+  <p class="hero-place">{{ place() }}</p>
+  <time class="hero-time" [class.is-stale]="stale()" [attr.datetime]="date()">{{ measured() }}</time>
+  <ng-content />
+</div>
+<data class="hero-number" [value]="temperature()"><span #digits aria-hidden="true">{{ value() }}</span><span class="visually-hidden">{{ temperature().toFixed(1) }} °C</span></data>
+<div class="hero-water" [attr.data-kind]="kind()" aria-hidden="true">
+  <canvas #water></canvas>
+  <app-water-prop [kind]="kind()" />
+</div>
