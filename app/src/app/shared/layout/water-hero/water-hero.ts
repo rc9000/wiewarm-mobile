@@ -14,7 +14,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ThemeService } from '../../services/storage/theme.service';
-import type { WaterKind } from '../../util/water-kind.util';
+import { formatTemperature } from '../../util/temperature.util';
+import type { WaterKind, WaterProp } from '../../util/water-kind.util';
 import { waterWarmth } from '../../util/water-kind.util';
 import type { Reflection, WaterRenderer } from '../../util/water-renderer.util';
 import { createWaterRenderer } from '../../util/water-renderer.util';
@@ -38,9 +39,10 @@ export class WaterHeroComponent {
   readonly stale = input(false);
   readonly temperature = input.required<number>();
   readonly kind = input.required<WaterKind>();
+  readonly prop = input.required<WaterProp | null>();
   readonly link = input.required<string>();
 
-  protected readonly value = computed(() => `${this.temperature().toFixed(1)}°`);
+  protected readonly value = computed(() => formatTemperature(this.temperature()));
 
   private readonly theme = inject(ThemeService);
   private readonly zone = inject(NgZone);
@@ -79,10 +81,10 @@ export class WaterHeroComponent {
     const canvas = this.water().nativeElement;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const options = { still: motion.matches };
-    const renderer = createWaterRenderer(canvas, options);
-    if (!renderer) return;
+    this.renderer.set(createWaterRenderer(canvas, options));
+    if (!this.renderer()) return;
 
-    const redraw = () => renderer.resize(this.readReflection());
+    const redraw = () => this.renderer()?.resize(this.readReflection());
     const onMotionChange = () => {
       options.still = motion.matches;
       redraw();
@@ -90,13 +92,22 @@ export class WaterHeroComponent {
     const observer = new ResizeObserver(redraw);
     observer.observe(canvas);
     motion.addEventListener('change', onMotionChange);
-    canvas.addEventListener('webglcontextlost', () => (canvas.hidden = true));
+    // Browsers take the context away to save memory, mostly on phones. The flat colour stands in until it is back.
+    canvas.addEventListener('webglcontextlost', (event) => {
+      event.preventDefault(); // otherwise it never comes back
+      canvas.hidden = true;
+      this.renderer()?.destroy();
+      this.renderer.set(null);
+    });
+    canvas.addEventListener('webglcontextrestored', () => {
+      canvas.hidden = false;
+      this.renderer.set(createWaterRenderer(canvas, options));
+    });
     destroyRef.onDestroy(() => {
       observer.disconnect();
       motion.removeEventListener('change', onMotionChange);
-      renderer.destroy();
+      this.renderer()?.destroy();
     });
-    this.renderer.set(renderer);
   }
 
   /** Reads where the browser placed each character, so the reflection meets the number exactly. */

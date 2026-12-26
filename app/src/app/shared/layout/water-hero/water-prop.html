@@ -1,10 +1,10 @@
-@switch (kind()) { @case ('river') {
+@switch (prop()) { @case ('swimmer') {
 <div class="water-prop water-prop-river"><div class="water-prop-swimmer"></div></div>
-} @case ('lake') {
+} @case ('buoy') {
 <div class="water-prop water-prop-lake">
   <div class="water-prop-buoy"></div>
   <div class="water-prop-buoy-reflection"></div>
 </div>
-} @default {
+} @case ('lane') {
 <div class="water-prop water-prop-pool"></div>
 } }

@@ -137,8 +137,9 @@ void main() {
   vec2 uv = vec2(at.x * uSize.y / uSize.x + .5, at.y / uTextHeight);
   float number = uv.y < 1.0 && uv.x > 0.0 && uv.x < 1.0 ? textureLod(uText, uv, 0.0).a : 0.0;
   number = smoothstep(.35, .65, number);
-  float gaps = edge(.18 + reach * .30 + uRipple * .12, noise(vec2(q.x * 5.0, far * 17.0) + vec2(t * speed * .5, -t * speed)));
+  float gaps = edge(.18 + smoothstep(.08, .83, q.y) * .54 + uRipple * .12, noise(vec2(q.x * 5.0, far * 17.0) + vec2(t * speed * .5, -t * speed)));
   number *= mix(1.0, gaps, smoothstep(.03, .14, q.y));
+  number *= 1.0 - .87 * smoothstep(.17, .94, q.y);
   ink = mix(ink, color * .25 + .72, uLight);
   outColor = vec4(mix(color, ink, number * (1.0 - glint * .8) * (.93 + grain * .12)), 1.0);
 }`;

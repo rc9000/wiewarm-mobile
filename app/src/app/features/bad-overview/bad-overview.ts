@@ -25,8 +25,9 @@ import {
 } from '../../shared/util/bad-search.util';
 import { isOlderThanOneMonth, isThisYear, toTimestamp } from '../../shared/util/date.util';
 import { sortItems } from '../../shared/util/list.util';
+import { formatTemperature } from '../../shared/util/temperature.util';
 import { stationLabel } from '../../shared/util/station-label.util';
-import { waterKind } from '../../shared/util/water-kind.util';
+import { waterKind, waterProp } from '../../shared/util/water-kind.util';
 import { StationFocusService } from '../../shared/services/station-focus.service';
 import { FavoriteButtonComponent } from '../../shared/layout/favorite-button/favorite-button.component';
 import { WaterHeroComponent } from '../../shared/layout/water-hero/water-hero';
@@ -184,6 +185,8 @@ export class BadOverviewComponent {
           item,
           ...stationLabel(item),
           kind: waterKind(item.becken, item.bad),
+          prop: waterProp(item.becken, item.bad),
+          temperature: formatTemperature(item.temp),
           stale: isOlderThanOneMonth(item.date),
         }
       : null;

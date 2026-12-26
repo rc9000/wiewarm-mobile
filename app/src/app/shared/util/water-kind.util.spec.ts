@@ -1,4 +1,4 @@
-import { waterKind, waterWarmth } from './water-kind.util';
+import { waterKind, waterProp, waterWarmth } from './water-kind.util';
 
 describe('waterKind', () => {
   const cases: [string, string, string][] = [
@@ -18,6 +18,24 @@ describe('waterKind', () => {
   for (const [basin, bath, kind] of cases) {
     it(`shows a ${kind} for ${basin}, ${bath}`, () => {
       expect(waterKind(basin, bath)).toBe(kind as ReturnType<typeof waterKind>);
+    });
+  }
+});
+
+describe('waterProp', () => {
+  const cases: [string, string, ReturnType<typeof waterProp>][] = [
+    ['Aare Marzili', 'Stadt Bern', 'swimmer'],
+    ['Reuss', 'Reuss', 'swimmer'],
+    ['Rhein', 'Rhein', 'buoy'],
+    ['Mülibach', 'Mülibach', null],
+    ['Inn', 'Inn', null],
+    ['Mythenquai', 'Zürichsee', 'buoy'],
+    ['Schwimmbecken (50m)', 'Lido di Lugano', 'lane'],
+  ];
+
+  for (const [basin, bath, prop] of cases) {
+    it(`puts ${prop ?? 'nothing'} into ${basin}, ${bath}`, () => {
+      expect(waterProp(basin, bath)).toBe(prop);
     });
   }
 });

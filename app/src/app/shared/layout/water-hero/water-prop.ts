@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import type { WaterKind } from '../../util/water-kind.util';
+import type { WaterProp } from '../../util/water-kind.util';
 
 /** The one red detail per water, cut out of the printed concept: swimmer, buoy or lane line. */
 @Component({
@@ -9,5 +9,5 @@ import type { WaterKind } from '../../util/water-kind.util';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WaterPropComponent {
-  readonly kind = input.required<WaterKind>();
+  readonly prop = input.required<WaterProp | null>();
 }

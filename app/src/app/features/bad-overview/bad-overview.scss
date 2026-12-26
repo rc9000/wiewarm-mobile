@@ -50,9 +50,8 @@ app-news-section {
 }
 
 .hero-favorite {
-  position: absolute;
-  top: calc(5cqi - 0.35rem);
-  right: calc(var(--page-inset) - 0.625rem);
+  flex: none;
+  font-size: 1.25rem;
 }
 
 /* The hero scrolls away with the page, this strip keeps the number in reach. */
@@ -66,17 +65,17 @@ app-news-section {
   gap: $space-4;
   padding: $space-3 var(--page-inset) calc(#{$space-3} + env(safe-area-inset-bottom));
   border: 0;
-  background: #00606f;
+  background: $color-water-pool-deep;
   color: #fff;
   font-family: $font-family-display;
   cursor: pointer;
 
   &[data-kind="river"] {
-    background: #0b6465;
+    background: $color-water-river-deep;
   }
 
   &[data-kind="lake"] {
-    background: #0d4aa0;
+    background: $color-water-lake;
   }
 }
 
@@ -94,15 +93,6 @@ app-news-section {
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.04em;
-}
-
-/* Wide: the number takes the right corner, so the star moves below the measuring time. */
-@media (min-width: $breakpoint-md) {
-  .hero-favorite {
-    position: static;
-    display: block;
-    margin: $space-2 0 0 -0.625rem;
-  }
 }
 
 .status {
@@ -131,3 +121,14 @@ app-news-section {
     text-underline-offset: 0.2em;
   }
 }
+:host-context(.dark-mode) .favorites {
+  .rows {
+    border-top-color: var(--color-rule);
+  }
+
+  app-bad-item.is-focused {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+  }
+}
+

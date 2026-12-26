@@ -18,7 +18,9 @@
 
 .hero-title {
   margin: 0;
-  padding-right: 3rem;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
   font-family: inherit;
   font-size: clamp(1.5rem, 8cqi, 3rem);
   font-weight: 800;
@@ -40,7 +42,8 @@
 
 .hero-place {
   margin: 0.2em 0 0;
-  font-size: clamp(1rem, 4.6cqi, 1.5rem);
+  color: $color-text-muted;
+  font-size: clamp(1rem, 3cqi, 1.25rem);
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
@@ -48,7 +51,7 @@
 .hero-canton {
   margin-left: 0.15em;
   color: $color-text-muted;
-  font-size: 0.8em;
+  font-size: $font-size-sm;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -57,12 +60,10 @@
   display: block;
   margin-top: 0.35em;
   color: $color-text-muted;
-  font-size: clamp(0.8125rem, 3.4cqi, 1rem);
+  font-size: $font-size-sm;
+  line-height: 1.4;
   font-variant-numeric: tabular-nums;
 
-  &.is-stale {
-    color: $color-error;
-  }
 }
 
 /* The strut is as high as the digits and has no line-height around it, so the box ends exactly on the baseline.
@@ -96,14 +97,14 @@
   /* Overlaps by a pixel, so rounding never leaves a gap below the digits. */
   margin-top: -1px;
   height: 40cqi;
-  background: #1ab0cc;
+  background: $color-water-pool;
 
   &[data-kind="river"] {
-    background: #1c918f;
+    background: $color-water-river;
   }
 
   &[data-kind="lake"] {
-    background: #0d4aa0;
+    background: $color-water-lake;
   }
 
   canvas {
@@ -128,38 +129,31 @@
 
   .hero-head {
     padding-top: 4cqi;
+    padding-bottom: $space-4;
   }
 
   .hero-title {
-    padding-right: 0;
-    font-size: clamp(2.25rem, 6cqi, 5.5rem);
+    font-size: clamp(1.75rem, 5cqi - 0.5rem, 5.5rem);
   }
 
-  .hero-place {
-    font-size: clamp(1.25rem, 2.8cqi, 2.5rem);
-  }
+  /* The number takes about half the width whatever its digits, so long names keep whole words.
+     The smaller one gets the missing height as padding and the waterline stays. */
+  .hero-number {
+    --size-short: min(24cqi, 24rem);
+    --size-long: min(18.5cqi, 24rem);
 
-  .hero-time {
-    font-size: clamp(1rem, 1.5cqi, 1.25rem);
-  }
-
-  .hero-number,
-  .hero-number.is-short {
     align-self: end;
-    padding: 3cqi calc(var(--page-inset) + 0.02em) 0 0;
-    font-size: min(24cqi, 24rem);
+    padding: calc(3cqi + 0.71 * (var(--size-short) - var(--size-long))) calc(var(--page-inset) + 0.02em) 0 0;
+    font-size: var(--size-long);
+
+    &.is-short {
+      padding-top: 3cqi;
+      font-size: var(--size-short);
+    }
   }
 
   .hero-water {
     grid-column: 1 / -1;
     height: clamp(8rem, 12cqi, 13rem);
   }
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }

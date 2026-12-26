@@ -8,9 +8,9 @@
 }
 
 .water-prop-river {
-  top: 36%;
-  left: 22%;
-  width: min(60cqi, 20rem);
+  top: 27%;
+  left: 54%;
+  width: 36cqi;
 }
 
 .water-prop-swimmer {
@@ -55,8 +55,9 @@
 
 @media (min-width: 48em) {
   .water-prop-river {
-    top: 18%;
-    left: 6%;
+    top: 22%;
+    left: 12%;
+    width: 11rem;
   }
 
   .water-prop-lake {

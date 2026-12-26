@@ -12,6 +12,7 @@
     [stale]="station.stale"
     [temperature]="station.item.temp"
     [kind]="station.kind"
+    [prop]="station.prop"
     [link]="'/' + station.item.badid_text"
   >
     <app-favorite-button class="hero-favorite" [item]="station.item" />
@@ -97,6 +98,6 @@
   (click)="scrollToHero()"
 >
   <span class="mini-name">{{ station.title }}</span>
-  <span class="mini-temp">{{ station.item.temp.toFixed(1) }}°</span>
+  <span class="mini-temp">{{ station.temperature }}</span>
 </button>
 } }
