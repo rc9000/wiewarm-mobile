@@ -1,35 +1,17 @@
 @use "../../../../assets/styles/variables" as *;
+@use "../../../../assets/styles/mixins" as *;
 
 :host {
   display: inline-flex;
 }
 
 .favorite-button {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: none;
-  background: none;
-  color: $color-text;
-  font-size: 1.5rem;
-  cursor: pointer;
+  @include icon-button;
 
-  &:focus-visible {
-    outline: 3px solid $color-secondary;
-    outline-offset: -3px;
-  }
+  font-size: 1.5rem;
 
   &:disabled {
     cursor: default;
     opacity: 0.6;
   }
-}
-
-:host(.is-overlay) {
-  position: absolute;
-  top: $space-1;
-  right: 0;
-  z-index: 100;
 }

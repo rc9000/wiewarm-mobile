@@ -1,0 +1,36 @@
+@use "../../../assets/styles/variables" as *;
+@use "../../../assets/styles/mixins" as *;
+
+:host {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) minmax(min-content, auto);
+  align-items: baseline;
+  gap: $space-2;
+  padding-block: $space-3;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+app-icon {
+  --app-icon-width: 1.125rem;
+  --app-icon-height: 1.125rem;
+}
+
+.description, .reading {
+  display: grid;
+  gap: $space-1;
+  overflow-wrap: anywhere;
+}
+.description strong { font-weight: 650; font-size: 1.125rem; line-height: 1.25; }
+.reading, .temperature { text-align: end; }
+.temperature {
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3cqi, 2rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.meta { font-size: $font-size-sm; line-height: 1.4; color: $color-text-muted; }
+a { color: inherit; text-underline-offset: $text-underline-offset; }
+a { @include focus-ring(2px); }

@@ -1,69 +1,37 @@
 @use "../../../../assets/styles/variables" as *;
+@use "../../../../assets/styles/mixins" as *;
 
-:host {
-  display: block;
-  max-width: 600px;
-}
-
-.bad-name {
-  margin-top: $space-1;
-  margin-bottom: $space-3;
-  font-weight: $font-weight-bold;
-  font-size: $font-size-xl;
-  overflow-wrap: anywhere;
-}
-
-address {
-  padding: $space-2 $space-3;
-  background-color: $color-surface-alt;
-  margin-bottom: $space-4;
-  border: 2px solid $color-border;
-  border-radius: $radius-l;
-  box-shadow: $shadow-sm;
-}
-
-.address-header,
-.contact {
+address { font-style: normal; container-type: inline-size; }
+dl, dd { margin: 0; }
+dl > div {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: $space-3;
-  row-gap: $space-2;
-  align-items: start;
-  width: 100%;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: $space-2;
+  padding-block: $space-2;
+  border-bottom: 1px solid var(--color-rule);
 }
-
-.address-header {
-  margin-bottom: $space-2;
-}
-
-.address-icon,
-.contact dt {
-  margin: 0;
+dt {
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  gap: $space-2;
+  color: $color-text-muted;
 }
-
-.address-text,
-.contact dd {
-  margin: 0;
-  max-width: 100%;
-  justify-self: end;
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-
-.address-text p {
-  margin: 0;
-}
-
-.contact {
-  font-style: normal;
-}
-
 app-icon {
-  margin-right: $space-2;
-  color: $color-text;
-  background-color: $color-border;
-  border: 2px solid transparent;
-  border-radius: $radius-md;
+  --app-icon-width: 1.125rem;
+  --app-icon-height: 1.125rem;
+}
+a {
+  display: inline-block;
+  padding-block: $space-1;
+  color: inherit;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-underline-offset: $text-underline-offset;
+}
+a { @include focus-ring(2px); }
+
+@container (max-width: 19rem) {
+  dl > div { grid-template-columns: 1fr; gap: 0; }
+  dd { padding-inline-start: 1.625rem; }
 }

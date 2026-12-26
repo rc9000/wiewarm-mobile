@@ -1,5 +1,5 @@
 import type { ResourceRef } from '@angular/core';
-import { Component, computed, effect, inject } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { IconComponent } from '../../shared/layout/icon/icon';
@@ -7,16 +7,17 @@ import { FavoriteButtonComponent } from '../../shared/layout/favorite-button/fav
 import { LoadingErrorComponent } from '../../shared/layout/loading-error/loading-error';
 import { NewsSectionComponent } from '../bad-overview/news-section/news-section';
 import { BadResourceService } from '../../shared/services/bad.service';
-import type {
-  BadDetail,
-  BadDetailPool,
-} from '../../shared/services/interfaces/bad-detail.interface';
+import type { BadDetail } from '../../shared/services/interfaces/bad-detail.interface';
 import type { BadItem } from '../../shared/services/interfaces/bad-item.interface';
 import { AddressItemComponent } from './address-item/address-item';
 import { AddressItemEditComponent } from './address-item/address-item-edit/address-item-edit.component';
 import { ImgItemComponent } from './img-item/img-item';
 import { PoolItemComponent } from './pool-item/pool-item';
 import { WeatherItemComponent } from './weather-item/weather-item';
+import { resolveImageUrl } from '../../shared/util/mappers/news-story.mapper.utils';
+import { isOlderThanOneMonth } from '../../shared/util/date.util';
+import { formatTemperatureRange } from '../../shared/util/temperature.util';
+import { poolStatus } from '../../shared/util/pool-status.util';
 import { AuthService } from '../../shared/services/auth/auth.service';
 import { WeatherService } from '../../shared/services/weather.service';
 
@@ -55,11 +56,14 @@ export class BadDetailComponent {
     this.detailResource.hasValue() ? this.detailResource.value() : undefined,
   );
 
-  readonly badItem = computed<BadItem | null>(
-    () =>
-      this.detailService
-        .getBadItems()
-        .find((i) => i.badid_text === this.badId) ?? null,
+  /** One entry per basin; favourites belong to a basin, not to the whole bath. */
+  private readonly badItems = computed<BadItem[]>(() =>
+    this.detailService.getBadItems().filter((i) => i.badid_text === this.badId),
+  );
+  protected readonly kanton = computed(() => this.badItems()[0]?.kanton);
+  /** The star next to the title, only where it is clear which basin it means. */
+  protected readonly onlyItem = computed(() =>
+    this.pools().length === 1 ? this.itemOf(this.pools()[0].beckenid) : null,
   );
 
   readonly canEdit = computed(() =>
@@ -87,11 +91,40 @@ export class BadDetailComponent {
     }
   });
 
+  protected itemOf(beckenid: number): BadItem | null {
+    return this.badItems().find((i) => i.beckenid === beckenid) ?? null;
+  }
+
   refetchDetail() {
     this.detailResource.reload();
   }
 
-  poolEntries(detail: BadDetail | null | undefined): BadDetailPool[] {
-    return detail?.becken ? Object.values(detail.becken) : [];
-  }
+  readonly pools = computed(() => Object.values(this.detail()?.becken ?? {}));
+  readonly commonStatus = computed(() => {
+    const pools = this.pools();
+    const status = pools[0] ? poolStatus(pools[0]) : null;
+    return (status === 'geschlossen' || status === 'geöffnet') && pools.every(pool => poolStatus(pool) === status)
+      ? status : null;
+  });
+  readonly measured = computed(() => {
+    const pools = this.pools();
+    const date = pools[0]?.date_pretty;
+    return date && pools.every(pool => pool.date_pretty === date) ? date : null;
+  });
+  /** True when the shared reading in the header is from last season. */
+  protected readonly stale = computed(() => this.pools().some(pool => isOlderThanOneMonth(pool.date)));
+  readonly waterReading = computed(() => {
+    const values = this.pools().map(pool => pool.temp);
+    if (!this.measured() || !values.length || !values.every(value => value !== null)) return null;
+    const low = Math.min(...values);
+    const high = Math.max(...values);
+    return formatTemperatureRange(low, high);
+  });
+
+  protected readonly failedPhoto = signal<string | null>(null);
+  protected readonly cover = computed(() => {
+    const image = this.detail()?.bilder?.[0];
+    const url = resolveImageUrl(image?.image);
+    return url && url !== this.failedPhoto() ? { url, alt: image?.text || this.detail()?.badname } : null;
+  });
 }

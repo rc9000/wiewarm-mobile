@@ -1,75 +1,22 @@
 @use "../../../../assets/styles/variables" as *;
+@use "../reading-row";
 
-.pool-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: $space-2;
-  padding: $space-2 $space-2;
-  background-color: $color-surface-alt;
-  border: 2px solid $color-border;
-  border-radius: $radius-l;
+:host(:not(:has(> app-icon))) {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
-.pool-left {
+.pool-name {
   display: flex;
   align-items: center;
-  gap: $space-2;
-
-  app-icon {
-    font-size: $font-size-lg;
-  }
-
-  .app-water {
-    color: $color-secondary-light;
-  }
-  .app-block {
-    color: $color-accent;
-  }
-
-  .pool-left-text {
-    display: flex;
-    flex-direction: column;
-
-    .pool-name {
-      font-weight: $font-weight-bold;
-      font-size: $font-size-lg;
-      word-break: break-all;
-    }
-
-    time {
-      font-size: $font-size-md;
-    }
-  }
+  gap: $space-1;
 }
 
-.pool-right {
-  display: flex;
-  align-items: center;
-  gap: $space-2;
-
-  app-icon {
-    font-size: $font-size-xl;
-  }
-
-  .pool-right-text {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-
-    .temp-value {
-      font-weight: $font-weight-bold;
-      font-size: $font-size-xl;
-    }
-  }
+/* The star's touch area reaches into the row's padding instead of making the row higher. */
+app-favorite-button {
+  flex: none;
+  margin-block: -$space-3;
 }
 
-@each $name, $color in $temp-colors {
-  .temp-#{$name} {
-    color: $color;
-  }
-}
-
-.label-stale-date {
-  color: $color-accent;
+.temperature.is-stale {
+  color: $color-text-muted;
 }

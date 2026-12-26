@@ -1,28 +1,24 @@
-<li class="pool-item">
-  <div class="pool-left">
-    @if(pool().status === 'geschlossen') {
-    <app-icon class="app-block" symbolId="#block"></app-icon>
-    } @else {
-    <app-icon class="app-water" symbolId="#water"></app-icon>
+@if (status()) {
+  <app-icon [symbolId]="status() === 'geschlossen' ? '#block' : '#water'" />
+}
+<div class="description">
+  <div class="pool-name">
+    <strong>{{ pool().beckenname }}</strong>
+    @if (item(); as item) {
+      <app-favorite-button [item]="item" />
     }
-    <div class="pool-left-text">
-      <span class="pool-name">{{ pool().beckenname }}</span>
-      <time
-        [attr.datetime]="pool().date_pretty"
-        aria-label="Aktualisiert am"
-        [class.label-stale-date]="isOlderThanOneMonth(pool().date_pretty)"
-      >
-        Zuletzt aktualisiert {{ pool().date_pretty }}
-      </time>
-    </div>
   </div>
-
-  <div class="pool-right">
-    <div class="pool-right-text">
-      <span class="temp-value" [temperature]="pool().temp">
-        {{ pool().temp != null ? (pool().temp + '°C') : '—' }}
-      </span>
-      <span class="temp-status">{{ pool().status }}</span>
-    </div>
-  </div>
-</li>
+  @if (showDate()) {
+    <span class="meta">Aktualisiert {{ pool().date_pretty }}
+      @if (stale()) { · älter als ein Monat }
+    </span>
+  }
+</div>
+<div class="reading">
+  @if (temperature()) {
+    <strong class="temperature" [class.is-stale]="stale()">{{ temperature() }}</strong>
+  } @else {
+    <span>Kein Messwert</span>
+  }
+  @if (status(); as status) { <span class="meta">{{ status }}</span> }
+</div>

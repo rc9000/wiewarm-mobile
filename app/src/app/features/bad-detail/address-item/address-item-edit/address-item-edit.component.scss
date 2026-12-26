@@ -3,17 +3,14 @@
 
 :host {
   display: block;
-  max-width: 600px;
+  min-width: 0;
 }
 
 .address-edit-form {
   display: grid;
   gap: $space-3;
-  padding: $space-3 $space-4;
-  background: $color-surface-alt;
-  border: 2px solid $color-border;
-  border-radius: $radius-l;
-  box-shadow: $shadow-sm;
+  padding-block: $space-3;
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .form-row {

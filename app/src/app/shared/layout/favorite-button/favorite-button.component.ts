@@ -1,4 +1,4 @@
-import { Component, HostBinding, inject, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
 import type { BadItem } from '../../services/interfaces/bad-item.interface';
 import { FavoriteService } from '../../services/storage/favorite.service';
 import { IconComponent } from '../icon/icon';
@@ -12,7 +12,7 @@ import { IconComponent } from '../icon/icon';
       class="favorite-button"
       [disabled]="!item()"
       [attr.aria-label]="
-        isFavorite() ? 'Favorit entfernen' : 'Als Favorit speichern'
+        (item()?.becken ?? '') + (isFavorite() ? ' als Favorit entfernen' : ' als Favorit speichern')
       "
       (click)="toggle($event)"
     >
@@ -26,14 +26,8 @@ import { IconComponent } from '../icon/icon';
 })
 export class FavoriteButtonComponent {
   readonly item = input<BadItem | null>(null);
-  readonly variant = input<'inline' | 'overlay'>('inline');
 
   private readonly favoriteService = inject(FavoriteService);
-
-  @HostBinding('class.is-overlay')
-  protected get isOverlay(): boolean {
-    return this.variant() === 'overlay';
-  }
 
   protected isFavorite(): boolean {
     const item = this.item();

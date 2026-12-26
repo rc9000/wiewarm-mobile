@@ -1,61 +1,83 @@
 <app-loading-error
   [state]="detailResource.isLoading() ? 'loading' : detailResource.error() ? 'error' : 'idle'"
-></app-loading-error>
-
-<div class="bad-detail">
-  <a routerLink="/" class="back-link" aria-label="Zurück zur Übersicht">
-    <app-icon class="back-icon" symbolId="#arrow_back" />
-    <span class="back-text">zurück</span>
+/>
+<div class="detail-page">
+  <a routerLink="/" class="back-link">
+    <app-icon symbolId="#arrow_back" /> Zur Übersicht
   </a>
 
-  @let dRes = detail();
+  @if (detail(); as station) {
+    <header class="station" [class.has-photo]="cover()">
+      <div class="station-info">
+        <div class="station-title">
+          <h1>{{ station.badname }}</h1>
+          @if (onlyItem(); as item) {
+            <app-favorite-button [item]="item" />
+          }
+        </div>
+        <p>{{ station.ort }} @if (kanton(); as canton) { · {{ canton }} }</p>
+        @if (commonStatus(); as status) {
+          <p class="station-status"><app-icon [symbolId]="status === 'geschlossen' ? '#block' : '#water'" />
+            {{ pools().length === 1 ? 'Becken' : 'Alle ' + pools().length + ' Becken' }} {{ status }}
+          </p>
+        }
+        @if (waterReading(); as reading) {
+          <div class="station-reading" [class.is-stale]="stale()">
+            <strong>{{ reading }}</strong>
+            <div>Wassertemperatur<br><small>Stand {{ measured() }}@if (stale()) { · älter als ein Monat }</small></div>
+          </div>
+        } @else if (measured()) {
+          <p class="meta">Messstand {{ measured() }}@if (stale()) { · älter als ein Monat }</p>
+        }
+      </div>
+      @if (cover(); as photo) {
+        <img class="station-photo" [src]="photo.url" [alt]="photo.alt" (error)="failedPhoto.set(photo.url)" />
+      }
+    </header>
 
-  <div class="detail-hero">
-    @let bItem = badItem(); @if (bItem) {
-    <app-favorite-button [item]="bItem" variant="overlay" />
-    }
-  </div>
-
-  <section class="address-section" aria-labelledby="address-heading">
-    <h2 id="address-heading" class="adress-title">Adresse</h2>
-    @if (dRes && canEdit()) { @defer (when canEdit()) {
-    <app-address-item-edit
-      [detail]="dRes"
-      (saved)="refetchDetail()"
-    ></app-address-item-edit>
-    } @placeholder {
-    <app-address-item [detail]="dRes"></app-address-item>
-    } } @else if (dRes) {
-    <app-address-item [detail]="dRes"></app-address-item>
-    }
-  </section>
-
-  <section class="pools-section" aria-labelledby="becken-heading">
-    <h2 id="becken-heading" class="becken-title">Becken und Temperaturen</h2>
-    <ul class="pool-list">
-      @if (dRes) { @for (pool of poolEntries(dRes); track pool.beckenid) {
-      <app-pool-item [pool]="pool"></app-pool-item>
-      } }
-    </ul>
-  </section>
-
-  @let weather = currentWeather.value(); @if (dRes && weatherLocation() &&
-  (currentWeather.isLoading() || weather)) {
-  <section class="weather-section" aria-labelledby="weather-heading">
-    <h2 id="weather-heading" class="weather-title">Wetter</h2>
-    @if (currentWeather.isLoading()) {
-    <app-loading-error state="loading" loadingMsg="Wetter laden..."></app-loading-error>
-    } @else if (weather) {
-    <app-weather-item [weather]="weather"></app-weather-item>
-    }
-  </section>
-  } @if (dRes) {
-  <app-news-section heading="Mitteilungen" [badId]="dRes.badid" />
+    <div class="station-columns">
+      <div>
+        <section aria-labelledby="becken-heading">
+          <h2 id="becken-heading">Becken und Temperaturen</h2>
+          <ul class="pool-list" role="list">
+            @for (pool of pools(); track pool.beckenid) {
+              <li app-pool-item [pool]="pool" [item]="pools().length > 1 ? itemOf(pool.beckenid) : null" [showStatus]="!commonStatus()" [showDate]="!measured()"></li>
+            }
+          </ul>
+          @if (!pools().length) {
+            <p class="empty">Keine Becken gemeldet.</p>
+          }
+        </section>
+        @let weather = currentWeather.value();
+        @if (weatherLocation() && (currentWeather.isLoading() || weather)) {
+          <section aria-labelledby="weather-heading">
+            <h2 id="weather-heading">Wetter</h2>
+            @if (currentWeather.isLoading()) {
+              <app-loading-error state="loading" loadingMsg="Wetter laden..." />
+            } @else if (weather) {
+              <app-weather-item [weather]="weather" />
+            }
+          </section>
+        }
+      </div>
+      <div>
+        <section aria-labelledby="address-heading">
+          <h2 id="address-heading">Adresse und Kontakt</h2>
+          @if (canEdit()) {
+            @defer (when canEdit()) {
+              <app-address-item-edit [detail]="station" (saved)="refetchDetail()" />
+            } @placeholder {
+              <app-address-item [detail]="station" />
+            }
+          } @else {
+            <app-address-item [detail]="station" />
+          }
+        </section>
+        <app-news-section heading="Mitteilungen" [badId]="station.badid" />
+        @if (station.bilder?.length) {
+          <app-img-item [detail]="station" />
+        }
+      </div>
+    </div>
   }
-
-  <section class="images-section" aria-labelledby="img-heading">
-    @if (dRes) {
-    <app-img-item [detail]="dRes"></app-img-item>
-    }
-  </section>
 </div>

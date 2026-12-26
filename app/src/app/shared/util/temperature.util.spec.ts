@@ -1,43 +1,15 @@
-import { temperatureClass, temperatureTitle } from './temperature.util';
+import { formatTemperature, formatTemperatureRange } from './temperature.util';
 
-describe('temperatureClass', () => {
-  it('returns "temp-unknown" when value is null', () => {
-    expect(temperatureClass(null)).toBe('temp-unknown');
-  });
-  it('returns "temp-cool" for temperatures below 20', () => {
-    expect(temperatureClass(18)).toBe('temp-cool');
-  });
-  it('returns "temp-unknown" when value is NaN', () => {
-    expect(temperatureClass(Number.NaN)).toBe('temp-unknown');
+describe('formatTemperature', () => {
+  it('shows one decimal, also for whole numbers', () => {
+    expect(formatTemperature(8)).toBe('8.0°');
+    expect(formatTemperature(7.44)).toBe('7.4°');
   });
 });
 
-describe('temperatureTitle', () => {
-  it('returns "Keine Temperatur" when value is null', () => {
-    expect(temperatureTitle(null)).toBe('Keine Temperatur');
-  });
-
-  it('returns "Keine Temperatur" when value is NaN', () => {
-    expect(temperatureTitle(Number.NaN)).toBe('Keine Temperatur');
-  });
-
-  it('returns "Kalt" for temperatures below 15', () => {
-    expect(temperatureTitle(14)).toBe('Kalt');
-  });
-
-  it('returns "Kühl" for temperatures below 20', () => {
-    expect(temperatureTitle(18)).toBe('Kühl');
-  });
-
-  it('returns "Mild" for temperatures below 24', () => {
-    expect(temperatureTitle(22)).toBe('Mild');
-  });
-
-  it('returns "Warm" for temperatures below 27', () => {
-    expect(temperatureTitle(25)).toBe('Warm');
-  });
-
-  it('returns "Heiss" for temperatures from 27', () => {
-    expect(temperatureTitle(27)).toBe('Heiss');
+describe('formatTemperatureRange', () => {
+  it('shows a range only for different values', () => {
+    expect(formatTemperatureRange(8, 8)).toBe('8.0°');
+    expect(formatTemperatureRange(7.4, 8)).toBe('7.4–8.0°');
   });
 });

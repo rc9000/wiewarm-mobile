@@ -31,6 +31,7 @@ const badDetailPoolSchema = z.object({
   beckenname: z.string(),
   typ: z.string(),
   status: z.string(),
+  date: stringClean,
   date_pretty: z.string(),
   temp: z.coerce.number().nullable(),
 });
