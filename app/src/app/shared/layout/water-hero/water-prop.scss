@@ -1,10 +1,109 @@
-:host { display: contents; }
-.water-prop { position: absolute; display: block; overflow: visible; animation: water-prop-in .5s ease-out both; }
-.water-prop-river { width: min(42cqi, 20rem); left: 36%; top: 40%; }
-.water-prop-lake { width: min(11cqi, 5.5rem); left: 13%; top: 32%; }
-.water-prop-pool { width: 100%; height: min(4.6cqi, 2.4rem); left: 0; bottom: 15%; }
-.water-prop-bob { animation: water-prop-bob 4.5s ease-in-out infinite alternate; }
-@keyframes water-prop-in { from { opacity: 0; } }
-@keyframes water-prop-bob { from { transform: translateY(-2%) rotate(-1.2deg); } to { transform: translateY(3%) rotate(1.2deg); } }
-.water-prop-bob { transform-box: fill-box; transform-origin: 50% 80%; }
-@media (prefers-reduced-motion: reduce) { .water-prop, .water-prop-bob { animation: none; } }
+:host {
+  display: contents;
+}
+
+.water-prop {
+  position: absolute;
+  animation: water-prop-in 0.5s ease-out both;
+}
+
+.water-prop-river {
+  top: 36%;
+  left: 22%;
+  width: min(60cqi, 20rem);
+}
+
+.water-prop-swimmer {
+  aspect-ratio: 276 / 72;
+  background: url("../../../../assets/img/water/swimmer.webp") center / 100% 100%;
+  transform-origin: 65% 90%;
+  animation: water-prop-bob 3.5s ease-in-out infinite alternate;
+}
+
+.water-prop-lake {
+  top: 34%;
+  left: 11%;
+  width: min(11cqi, 3.75rem);
+}
+
+/* One picture in two parts: the buoy rocks, its reflection only stretches. */
+.water-prop-buoy,
+.water-prop-buoy-reflection {
+  background: url("../../../../assets/img/water/buoy.webp") top / 100% auto no-repeat;
+}
+
+.water-prop-buoy {
+  aspect-ratio: 50 / 45;
+  transform-origin: 50% 90%;
+  animation: water-prop-rock 4.5s ease-in-out infinite alternate;
+}
+
+.water-prop-buoy-reflection {
+  aspect-ratio: 50 / 51;
+  background-position: bottom;
+  animation: water-prop-stretch 3s ease-in-out infinite alternate;
+}
+
+.water-prop-pool {
+  right: 0;
+  bottom: 15%;
+  left: 0;
+  height: 0.9rem;
+  background: url("../../../../assets/img/water/lane.webp") left / auto 100% repeat-x;
+  filter: drop-shadow(0 0.3rem 0.1rem rgb(0 70 95 / 45%));
+}
+
+@media (min-width: 48em) {
+  .water-prop-river {
+    top: 18%;
+    left: 6%;
+  }
+
+  .water-prop-lake {
+    top: 20%;
+    left: 14%;
+  }
+}
+
+@keyframes water-prop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes water-prop-bob {
+  from {
+    transform: translateY(-1.5%) rotate(-0.6deg);
+  }
+
+  to {
+    transform: translateY(2%) rotate(0.6deg);
+  }
+}
+
+@keyframes water-prop-rock {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes water-prop-stretch {
+  from {
+    transform: scaleX(0.94);
+  }
+
+  to {
+    transform: scaleX(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water-prop,
+  .water-prop * {
+    animation: none;
+  }
+}

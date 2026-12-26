@@ -5,4 +5,5 @@
 | favicon.ico | [Icons8 – Sun](https://icons8.de/icons/set/sun) | UML Agreement| Icons by Icons8 – Free for use |
 | waves.png   | [wiewarm assets](https://www.wiewarm.ch/)       | CC BY-SA 3.0 | Public Domain                  |
 | wappen      | [swiss-flags](github.com/ylerjen/swiss-flags)   | MIT licence  |                                |
+| water/*.webp | Eigene Konzeptbilder wiewarm.ch | | Schwimmerin, Boje, Leine freigestellt |
 | Geist       | [Geist](https://fonts.google.com/specimen/Geist)               | SIL Open Font License 1.1      |

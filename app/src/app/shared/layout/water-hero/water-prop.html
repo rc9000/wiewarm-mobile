@@ -1,48 +1,10 @@
 @switch (kind()) { @case ('river') {
-  <svg class="water-prop water-prop-river" viewBox="0 0 160 60">
-    <path fill="#003d38" opacity=".55" d="M44 45q30-6 78-1l14 5q-20 6-52 4-26 0-40-8z" />
-    <g class="water-prop-bob">
-      <path fill="#b8663f" d="M58 40q14-9 38-9l12 9q-24 5-50 0z" />
-      <path fill="#0b2a3c" d="M56 41q9-7 22-9l6 9q-14 3-28 0z" />
-      <path fill="#d98a5e" d="M88 35 97 15q2-5 7-3l31 21q4 3 1 5-3 1-6-1L105 23l-5 15z" />
-      <path fill="#8f4a2c" d="M88 35 97 15q1-3 3-3l-4 25z" />
-      <path fill="#d98a5e" d="M106 38q0-6 6-6t9 8q-8 4-15-2z" />
-      <path fill="#f2542d" d="M100 37q0-11 10-11 9 0 11 9-8-2-10 5-8 1-11-3z" />
-      <path fill="#ff8a5c" d="M104 31q3-4 8-3-5 1-7 5z" />
-    </g>
-    <path fill="#f4fffb" d="M8 42q8-6 13-3 1-7 8-6 5-6 11 0 8-3 12 4 8-1 13 4l22 1 14-2 8 3 10-1 8 3-14 2-18-1-14 3-20-3-16 3-15-3-12 1z" />
-    <path fill="#9fe3d2" d="M18 45q20-5 40 0t44-1l24 2-24 3-26-1-24 3-20-4z" />
-    <path fill="#f4fffb" d="M132 36q5-4 9 0l6 1-5 3q-7 2-13-1zM30 27l3-2 1 3zM42 24l2 3-3 1zM20 32l2-3 2 3zM143 30l3-1-1 3zM0 47l9-1 5 2-8 1z" />
-  </svg>
+<div class="water-prop water-prop-river"><div class="water-prop-swimmer"></div></div>
 } @case ('lake') {
-  <svg class="water-prop water-prop-lake" viewBox="0 0 60 84">
-    <path fill="#031a45" opacity=".6" d="M10 47h40l-5 7H16zM17 57h28l-4 5H21zM22 65h17l-3 4H25z" />
-    <path fill="#f2542d" opacity=".75" d="M14 48h32l-7 4H20zM22 58h18l-4 3H25z" />
-    <g class="water-prop-bob">
-      <circle cx="30" cy="7" r="4.5" fill="none" stroke="#0b2a3c" stroke-width="2.5" />
-      <path fill="#0b2a3c" d="M26 11h8v6h-8z" />
-      <path fill="#f2542d" d="M9 47a21 21 0 1 1 42 0q-21 6-42 0z" transform="translate(0 -9)" />
-      <path fill="#b9330f" d="M42 21q9 7 9 17-10 3-21 3 14-6 12-20z" />
-      <path fill="#fff" d="M9.5 33q20 6 41 0l.5 5q-21 6-42 0z" />
-      <path fill="#ff9a70" d="M17 28q3-7 10-8-5 4-6 9z" />
-    </g>
-    <path fill="#d9eefc" d="M1 43q14-3 29-1t28-1l-9 4q-20 2-37 1z" />
-  </svg>
+<div class="water-prop water-prop-lake">
+  <div class="water-prop-buoy"></div>
+  <div class="water-prop-buoy-reflection"></div>
+</div>
 } @default {
-  <svg class="water-prop water-prop-pool">
-    <defs>
-      <pattern [attr.id]="laneId" width="150" height="24" patternUnits="userSpaceOnUse">
-        <path fill="#00566f" opacity=".45" d="M0 16h150v5H0z" />
-        <path fill="#112233" d="M0 9h150v2H0z" />
-        @for (float of floats; track float.x) {
-        <rect [attr.x]="float.x" y="2" width="13" height="15" rx="3.5" [attr.fill]="float.red ? '#e0301e' : '#fff'" />
-        <path
-          [attr.fill]="float.red ? '#a81c0e' : '#b9dfe8'"
-          [attr.d]="'M' + float.x + ' 11h13v2.5a3.5 3.5 0 0 1-3.5 3.5h-6a3.5 3.5 0 0 1-3.5-3.5z'"
-        />
-        }
-      </pattern>
-    </defs>
-    <rect width="100%" height="24" [attr.fill]="'url(#' + laneId + ')'" />
-  </svg>
+<div class="water-prop water-prop-pool"></div>
 } }

@@ -1,9 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import type { WaterKind } from '../../util/water-kind.util';
 
-let laneCount = 0;
-
-/** The one small detail per water, drawn in flat shapes like the water itself. */
+/** The one red detail per water, cut out of the printed concept: swimmer, buoy or lane line. */
 @Component({
   selector: 'app-water-prop',
   templateUrl: './water-prop.html',
@@ -12,9 +10,4 @@ let laneCount = 0;
 })
 export class WaterPropComponent {
   readonly kind = input.required<WaterKind>();
-  protected readonly laneId = `water-lane-${laneCount++}`;
-  protected readonly floats = Array.from({ length: 10 }, (_, index) => ({
-    x: index * 15 + 1,
-    red: index < 5,
-  }));
 }

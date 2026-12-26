@@ -28,10 +28,11 @@ const vertexSource = `#version 300 es
 in vec2 position;
 void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
 
-// Water seen at a shallow angle, reduced to a few flat tones like a screen print.
+// Water seen at a shallow angle, printed: long fine streaks, broken highlights and grain.
 const fragmentSource = `#version 300 es
 precision highp float;
 uniform vec2 uSize;      // canvas in device pixels
+uniform float uRatio;    // device pixels per CSS pixel
 uniform float uTime;
 uniform float uRipple;   // 1 right after a change, 0 when calm
 uniform float uFrom, uTo, uBlend;
@@ -54,6 +55,11 @@ float waves(vec2 p, float t) {
     + noise(mat2(.8, .6, -.6, .8) * p * 2.1 - vec2(t * .7, t * .3)) * .32
     + noise(mat2(.8, -.6, .6, .8) * p * 4.3 + vec2(t * .5, -t * .6)) * .18;
 }
+// Short bright dashes that gather in a few drifting patches.
+float dashes(vec2 p, float t) {
+  float dash = noise(p + vec2(t, 0.0)) * .6 + noise(p * vec2(2.7, 1.9) + vec2(t * 1.6, 5.0)) * .4;
+  return dash * smoothstep(.36, .80, noise(p * vec2(.16, .13) + vec2(t * .15, 3.0)));
+}
 // Distance to the border between moving cells: the net of light on a pool floor.
 float lightNet(vec2 p, float t) {
   vec2 cell = floor(p), f = fract(p);
@@ -73,6 +79,11 @@ void main() {
   float far = 1.0 / (.42 + q.y);
   vec2 plane = vec2(q.x * far, far * 2.4) * 3.0;
   float t = uTime;
+  // Open water is flatter than the pool floor, its streaks stay thin down to the bottom edge.
+  float near = 1.0 / (.75 + q.y);
+  vec2 open = vec2(q.x * near, near);
+  // The grain belongs to the paper: it never moves.
+  float grain = hash(floor(px / uRatio)) - .5;
 
   // The new water takes over in patches.
   float kind = uBlend >= 1.0 || noise(q * 7.0) < uBlend * 1.1 - .05 ? uTo : uFrom;
@@ -80,58 +91,52 @@ void main() {
   vec3 color, ink;
   float glint = 0.0;
   if (kind < .5) {
-    vec2 p = plane * vec2(.75, 1.25);
-    p.y += noise(p * .6 - vec2(t * .35, 0)) * 1.2;
-    float w = waves(p, -t * .55);
-    color = vec3(.0, .43, .37);
-    color = mix(color, vec3(.0, .54, .46), edge(.43, w));
-    color = mix(color, vec3(.07, .66, .56), edge(.56, w));
-    glint = edge(.71, w);
-    color = mix(color, vec3(.56, .88, .79), glint);
-    color = mix(color, vec3(.0, .33, .30), 1.0 - edge(.31, w));
-    ink = vec3(.0, .14, .13);
+    vec2 p = open + vec2(0.0, noise(open * vec2(1.6, 5.0) - vec2(t * .12, 0)) * .05);
+    float w = waves(p * vec2(2.6, 17.0), -t * .5) * .62 + waves(p * vec2(8.0, 44.0), -t * .9) * .38 + grain * .17;
+    color = mix(vec3(.03, .42, .43), vec3(.12, .60, .59), smoothstep(.34, .52, w));
+    color = mix(color, vec3(.31, .75, .72), smoothstep(.54, .70, w));
+    glint = smoothstep(.55, .59, dashes(p * vec2(9.0, 80.0), -t * 1.1) + grain * .14);
+    color = mix(color, vec3(.94, .99, .97), glint);
+    ink = vec3(.02, .07, .08);
   } else if (kind < 1.5) {
-    vec2 p = plane * vec2(.8, 1.7);
-    float w = waves(p, t * .16);
-    color = vec3(.03, .24, .56);
-    color = mix(color, vec3(.05, .32, .69), edge(.47, w));
-    color = mix(color, vec3(.12, .43, .80), edge(.62, w));
-    glint = edge(.76, w);
-    color = mix(color, vec3(.72, .87, .98), glint);
-    color = mix(color, vec3(.02, .17, .43), 1.0 - edge(.35, w));
-    ink = vec3(.01, .06, .19);
+    vec2 p = open + vec2(0.0, noise(open * vec2(1.1, 4.0) + vec2(t * .05, 0)) * .07);
+    float w = waves(p * vec2(1.7, 15.0), t * .16) * .7 + waves(p * vec2(5.0, 38.0), t * .3) * .3 + grain * .15;
+    color = mix(vec3(.02, .19, .47), vec3(.05, .33, .70), smoothstep(.34, .54, w));
+    color = mix(color, vec3(.20, .50, .84), smoothstep(.56, .74, w));
+    glint = smoothstep(.60, .64, dashes(p * vec2(8.0, 80.0), t * .35) + grain * .14);
+    color = mix(color, vec3(.86, .94, 1.0), glint);
+    ink = vec3(.01, .04, .11);
   } else {
     vec2 bend = vec2(noise(plane * 1.3 + t * .3), noise(plane * 1.3 + 9.0 - t * .25)) - .5;
     vec2 floorPos = plane + bend * .55;
-    color = vec3(.10, .69, .80);
-    color = mix(color, vec3(.21, .77, .86), edge(.5, waves(plane * .7, t * .2)));
+    color = mix(vec3(.05, .64, .77), vec3(.22, .78, .87), smoothstep(.32, .66, waves(plane * .7, t * .2) + grain * .2));
     vec2 tile = (plane + bend * .3) * .95;
     vec2 grid = abs(fract(tile) - .5);
     vec2 gw = fwidth(tile);
-    float joints = max(smoothstep(.465 - gw.x, .465 + gw.x, grid.x), smoothstep(.465 - gw.y, .465 + gw.y, grid.y));
-    color = mix(color, vec3(.02, .47, .63), joints * .9);
+    float joints = max(smoothstep(.485 - gw.x, .485 + gw.x, grid.x), smoothstep(.485 - gw.y, .485 + gw.y, grid.y));
+    color = mix(color, vec3(.02, .38, .50), joints * .8);
     float net = lightNet(floorPos * .8 + bend, t * .55);
-    color = mix(color, vec3(.52, .91, .94), 1.0 - edge(.10, net));
-    glint = 1.0 - edge(.032, net);
-    color = mix(color, vec3(.93, 1.0, 1.0), glint);
-    ink = vec3(.0, .20, .29);
+    color = mix(color, vec3(.55, .92, .95), (1.0 - smoothstep(.02, .20, net + grain * .07)) * .85);
+    glint = 1.0 - edge(.030, net + grain * .02);
+    color = mix(color, vec3(.95, 1.0, 1.0), glint);
+    ink = vec3(.0, .10, .15);
   }
 
   // The number, mirrored at the waterline: sharp where it touches, sliced by the waves further down.
   float speed = kind < .5 ? .9 : .4;
   float strength = (kind < .5 ? .15 : kind < 1.5 ? .085 : .10) + uRipple * .22;
-  vec2 slice = vec2(q.x * 2.2, far * 13.0);
+  vec2 slice = vec2(q.x * 2.2, far * 18.0);
   float sway = noise(slice + vec2(t * speed, t * speed * .6 + uRipple * 5.0)) - .5
     + (noise(slice * vec2(1.7, 2.3) - vec2(0, t * speed)) - .5) * .6;
   float reach = smoothstep(.0, .5, q.y);
-  vec2 at = vec2(q.x + sway * strength * (.12 + reach), q.y * 1.12 + sway * .05 * reach);
+  vec2 at = vec2(q.x + sway * strength * (.12 + reach), q.y * 1.3 + sway * .05 * reach);
   vec2 uv = vec2(at.x * uSize.y / uSize.x + .5, at.y / uTextHeight);
   float number = uv.y < 1.0 && uv.x > 0.0 && uv.x < 1.0 ? textureLod(uText, uv, 0.0).a : 0.0;
   number = smoothstep(.35, .65, number);
   float gaps = edge(.18 + reach * .30 + uRipple * .12, noise(vec2(q.x * 5.0, far * 17.0) + vec2(t * speed * .5, -t * speed)));
   number *= mix(1.0, gaps, smoothstep(.03, .14, q.y));
   ink = mix(ink, color * .25 + .72, uLight);
-  outColor = vec4(mix(color, ink, number * (1.0 - glint * .8) * .9), 1.0);
+  outColor = vec4(mix(color, ink, number * (1.0 - glint * .8) * (.93 + grain * .12)), 1.0);
 }`;
 
 function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
@@ -177,6 +182,7 @@ export function createWaterRenderer(canvas: HTMLCanvasElement, options: { still:
   const uniforms = {
     size: uniform('uSize'), time: uniform('uTime'), ripple: uniform('uRipple'), from: uniform('uFrom'),
     to: uniform('uTo'), blend: uniform('uBlend'), textHeight: uniform('uTextHeight'), light: uniform('uLight'),
+    ratio: uniform('uRatio'),
   };
   const ink = document.createElement('canvas');
 
@@ -233,6 +239,7 @@ export function createWaterRenderer(canvas: HTMLCanvasElement, options: { still:
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, ink);
     gl.uniform1f(uniforms.textHeight, ink.height / canvas.height);
     gl.uniform1f(uniforms.light, light ? 1 : 0);
+    gl.uniform1f(uniforms.ratio, ratio);
   }
 
   // No work while the number is scrolled out of view; hidden tabs already pause requestAnimationFrame.
