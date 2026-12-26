@@ -25,6 +25,11 @@ describe('filterItems', () => {
     expect(res).toEqual([data[1]]);
   });
 
+  it('filters accent-insensitively', () => {
+    const res = filterItems(data, 'zurich', ['city']);
+    expect(res).toEqual([data[0]]);
+  });
+
   it('behandelt null/undefined Felder robust', () => {
     const res = filterItems(data, 'luz', ['city']);
     expect(res).toEqual([data[3]]);

@@ -1,15 +1,15 @@
+import { normalizeSearchText } from './normalize-search-text.util';
+
 export function filterItems<T extends Record<string, unknown>>(
   items: T[],
   term: string,
   fields: (keyof T)[]
 ): T[] {
   if (!term) return items;
-  const q = term.toLowerCase();
+  const q = normalizeSearchText(term);
   return items.filter((it) =>
     fields.some((f) =>
-      String(it[f] ?? '')
-        .toLowerCase()
-        .includes(q)
+      normalizeSearchText(String(it[f] ?? '')).includes(q)
     )
   );
 }
