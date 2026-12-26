@@ -30,6 +30,7 @@ import { WaterPropComponent } from './water-prop';
 export class WaterHeroComponent {
   readonly name = input.required<string>();
   readonly place = input.required<string>();
+  readonly canton = input('');
   /** Measuring time as shown, for example «heute, 13:59». */
   readonly measured = input.required<string>();
   readonly date = input<string>();

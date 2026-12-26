@@ -32,7 +32,7 @@ import { FavoriteButtonComponent } from '../../shared/layout/favorite-button/fav
 import { WaterHeroComponent } from '../../shared/layout/water-hero/water-hero';
 
 import { SearchService } from '../../shared/services/search/search.service';
-import { BadSearchComponent } from './bad-search/bad-search';
+import { SearchQueryService } from '../../shared/services/search/search-query.service';
 import { BadItemComponent } from './bad-item/bad-item';
 import { FilterSortControlsComponent } from './filter-sort-controls/filter-sort-controls';
 
@@ -44,7 +44,6 @@ import { FilterSortControlsComponent } from './filter-sort-controls/filter-sort-
   imports: [
     WaterHeroComponent,
     FavoriteButtonComponent,
-    BadSearchComponent,
     BadItemComponent,
     FilterSortControlsComponent,
     NewsSectionComponent,
@@ -59,7 +58,7 @@ export class BadOverviewComponent {
   private readonly overviewSearch = inject(SearchService);
   readonly listPreferences = inject(ListPreferencesService);
   readonly focus = inject(StationFocusService);
-  private readonly favoriteService = inject(FavoriteService);
+  protected readonly favoriteService = inject(FavoriteService);
 
   readonly badResource: ResourceRef<BadItem[] | undefined> =
     this.badService.badResource;
@@ -69,7 +68,10 @@ export class BadOverviewComponent {
       : 'Alle Temperaturen',
   );
 
-  readonly searchInput = signal('');
+  protected readonly search = inject(SearchQueryService);
+  private readonly searchInput = this.search.query;
+  private readonly isSearching = computed(() => this.searchInput() !== '');
+  private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
   private readonly searchIndex = signal<BadSearchIndex | null>(null);
   private searchIndexBuildId = 0;
 
@@ -79,6 +81,11 @@ export class BadOverviewComponent {
   protected readonly heroVisible = signal(true);
 
   constructor() {
+    // The hits start right below the header, not behind the big number or the keyboard.
+    afterRenderEffect(() => {
+      if (this.isSearching()) this.list().nativeElement.scrollIntoView();
+    });
+
     afterRenderEffect((onCleanup) => {
       const element = this.heroElement()?.nativeElement;
       if (!element) return;

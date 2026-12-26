@@ -1,16 +1,42 @@
 @use "../../../../assets/styles/variables" as *;
-@use "../../../../assets/styles/mixins" as *;
 @use "../../../../assets/styles/dialog" as dialog;
 
 :host {
   @include dialog.dialog-container;
 
-  .sort-link {
-    @include dialog.dialog-link;
-    &:hover {
-      @include gradient-text($color-primary, $color-primary-light);
-    }
+  li {
+    padding: 0;
+    border-top: 1px solid var(--color-rule);
   }
+}
+
+.sort-option {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: $space-3 0;
+  border: 0;
+  background: none;
+  color: $color-text-muted;
+  font: 500 1.125rem $font-family-display;
+  cursor: pointer;
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: $color-text;
+  }
+
+  &[aria-pressed="true"] {
+    font-weight: 800;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 #sort-dialog-title {

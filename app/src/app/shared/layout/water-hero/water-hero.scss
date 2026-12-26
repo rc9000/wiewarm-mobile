@@ -13,7 +13,7 @@
 
 .hero-head {
   position: relative;
-  padding: 5cqi 5cqi 0;
+  padding: 5cqi var(--page-inset) 0;
 }
 
 .hero-title {
@@ -45,6 +45,14 @@
   letter-spacing: -0.015em;
 }
 
+.hero-canton {
+  margin-left: 0.15em;
+  color: $color-text-muted;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 .hero-time {
   display: block;
   margin-top: 0.35em;
@@ -61,7 +69,8 @@
    That puts the digits on the waterline in every browser, whatever the font's own ascent and descent. */
 .hero-number {
   display: block;
-  padding: 5cqi 4cqi 0;
+  /* Digits carry a little space of their own on the left. */
+  padding: 5cqi 0 0 calc(var(--page-inset) - 0.03em);
   font-size: min(36cqi, 21rem);
   font-weight: 900;
   line-height: 0;

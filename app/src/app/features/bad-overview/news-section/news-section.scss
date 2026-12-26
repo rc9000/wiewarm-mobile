@@ -20,12 +20,11 @@
   display: inline-flex;
   align-items: center;
   gap: $space-1;
-  padding: $space-1;
+  padding: $space-1 $space-2;
   border: none;
-  border-radius: 999px;
-  background: $color-secondary;
+  background: $color-text;
   color: $color-surface;
-  font-family: $font-family-englebert;
+  font-family: $font-family-display;
   font-size: $font-size-sm;
   cursor: pointer;
   @include hover-state;
@@ -51,10 +50,6 @@
   article[app-news-item] {
     break-inside: avoid;
     margin-bottom: $space-3;
-  }
-
-  article[app-news-item]:nth-child(even) {
-    --news-card-accent-color: #{$color-secondary-light};
   }
 
   @media (min-width: $breakpoint-md) {

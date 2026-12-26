@@ -18,7 +18,7 @@ import { IconComponent } from '../icon/icon';
     >
       <app-icon
         class="favorite-icon"
-        [symbolId]="isFavorite() ? '#star' : '#star_border'"
+        [symbolId]="isFavorite() ? '#favorite_on' : '#favorite_off'"
       />
     </button>
   `,

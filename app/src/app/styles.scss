@@ -12,6 +12,14 @@
     color 0.1s ease-in-out,
     border-color 0.1s ease-in-out;
 
+  /* The one left and right edge everything lines up on. */
+  --page-inset: 1rem;
+  --color-rule: color-mix(in srgb, var(--color-text) 22%, transparent);
+
+  @media (min-width: $breakpoint-md) {
+    --page-inset: 1.5rem;
+  }
+
   // Light Mode
   --color-primary: #ff8c00;
   --color-primary-dark: #e56b00;
@@ -43,10 +51,7 @@ body {
     background-color $transition-medium,
     color $transition-medium;
 
-  background-color: var(--color-bg);
-  background-image: url("/assets/img/wav-bg.svg");
-  background-repeat: repeat;
-  background-size: auto;
+  background-color: var(--color-surface);
 }
 
 /* Thin scrollbar (Firefox + WebKit) */
@@ -56,6 +61,7 @@ body {
 }
 
 body.dark-mode {
+  --color-rule: color-mix(in srgb, #f5f5f5 22%, transparent);
   color-scheme: dark;
   --color-bg: #121212;
   --color-surface: #1e1e1e;
@@ -93,32 +99,24 @@ body.dark-mode {
 
 h1 {
   font-size: $font-size-xl;
-  font-family: $font-family-englebert;
-  font-weight: $font-weight-bold;
+  font-family: $font-family-display;
+  font-weight: 800;
+  letter-spacing: -0.035em;
   margin-bottom: $space-3;
 }
 
 h2 {
   font-size: $font-size-lg;
-  font-family: $font-family-englebert;
-  font-weight: $font-weight-bold;
+  font-family: $font-family-display;
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
 // Status
 .status {
-  display: flex;
-  position: relative;
-  justify-content: center;
-  padding: $space-3 $space-4;
-  border-radius: $radius-md;
-  text-align: center;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 50%;
+  padding: $space-3 var(--page-inset);
 
   &.error {
-    background-color: $color-surface;
-    border-bottom: 2px solid $color-border;
-    border-left: 6px solid $color-accent;
+    color: $color-error;
   }
 }

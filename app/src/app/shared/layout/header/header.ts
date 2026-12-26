@@ -1,5 +1,6 @@
 import {
   Component,
+  computed,
   ElementRef,
   HostBinding,
   HostListener,
@@ -7,11 +8,14 @@ import {
   signal,
 } from '@angular/core';
 import type { AfterViewInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { IconComponent } from '../icon/icon';
 import { AuthDialogComponent } from '../auth-dialog/auth-dialog';
 import { MenuBarComponent } from '../menu-bar/menu-bar';
 import { AuthService } from '../../services/auth/auth.service';
+import { SearchQueryService } from '../../services/search/search-query.service';
 
 @Component({
   selector: 'header[app-header]',
@@ -28,6 +32,32 @@ export class HeaderComponent implements AfterViewInit {
 
   protected readonly auth = inject(AuthService);
   protected readonly showLogin = signal(false);
+
+  protected readonly search = inject(SearchQueryService);
+  protected readonly searchFocused = signal(false);
+  private readonly router = inject(Router);
+  private readonly onOverview = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects.split(/[?#]/)[0] === '/'),
+    ),
+    { initialValue: true },
+  );
+  /** Stays open while it filters the list, also without focus. */
+  protected readonly searchOpen = computed(
+    () => this.searchFocused() || (this.onOverview() && this.search.query() !== ''),
+  );
+
+  protected onSearch(value: string) {
+    this.search.query.set(value);
+    if (!this.onOverview()) void this.router.navigateByUrl('/');
+  }
+
+  protected closeSearch(input: HTMLInputElement) {
+    this.search.query.set('');
+    this.searchFocused.set(false);
+    input.blur();
+  }
 
   openLogin() {
     this.showLogin.set(true);
@@ -66,7 +96,7 @@ export class HeaderComponent implements AfterViewInit {
     const hide = !this.isNearTop(current) && delta > this.minDeltaPx;
     const show = this.isNearTop(current) || delta < -this.minDeltaPx;
 
-    if (hide) this.isHidden = true;
+    if (hide && !this.searchOpen()) this.isHidden = true;
     if (show) this.isHidden = false;
 
     this.lastScrollY = current;

@@ -12,7 +12,6 @@ export interface SortOption {
   field: SortField;
   direction: SortDirection;
   label: string;
-  icon: string;
 }
 
 export const SORT_OPTION_LIST: SortOption[] = Object.entries(
@@ -22,12 +21,10 @@ export const SORT_OPTION_LIST: SortOption[] = Object.entries(
     field: field as SortField,
     direction: 'asc',
     label,
-    icon: 'assets/img/up.png',
   },
   {
     field: field as SortField,
     direction: 'desc',
     label,
-    icon: 'assets/img/down.png',
   },
 ]);

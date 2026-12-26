@@ -4,15 +4,15 @@
 // Shared dialog styles for sort and filter dialogs
 @mixin dialog-container {
   width: min(90vw, 420px);
-  border-radius: $radius-l;
-  border-color: $color-border;
-  font-family: $font-family-englebert;
+  box-sizing: border-box;
+  padding: $space-4;
+  border: 1px solid $color-text;
+  border-radius: 0;
+  color: $color-text;
+  font-family: $font-family-display;
   animation: dialog-scale-in 180ms ease-out;
 
-  background-color: var(--color-bg);
-  background-image: url("/assets/img/wav-bg.svg");
-  background-repeat: repeat;
-  background-size: auto;
+  background-color: $color-surface;
 
   ul {
     list-style: none;
@@ -50,7 +50,7 @@
 @mixin dialog-title {
   font-size: $font-size-lg;
   font-weight: $font-weight-bold;
-  font-family: $font-family-englebert;
+  font-family: $font-family-display;
   padding-bottom: $space-2;
   padding-right: $space-6;
 }

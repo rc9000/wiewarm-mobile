@@ -1,111 +1,51 @@
 @use "../../../../assets/styles/variables" as *;
-@use "../../../../assets/styles/mixins" as *;
 
 .filter-sort {
-  @include flex-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-  .sort-icon {
-    color: $color-text;
-    border-bottom: 2px solid transparent;
-    padding-bottom: 0.1em;
-    &:hover {
-      border-bottom: 2px solid currentColor;
-    }
-  }
+.filter {
+  display: flex;
+  gap: $space-4;
 
-  .sort-link,
-  .filter-link {
-    display: inline-flex;
-    align-items: center;
-    width: auto;
-    cursor: pointer;
-  }
-
-  .sort-button {
-    cursor: pointer;
-    color: $color-primary-light;
-    order: 1;
-    border: none;
+  /* The active word is the list's heading. */
+  button {
+    padding: $space-2 0;
+    border: 0;
     background: none;
-    font-size: larger;
-  }
-
-  .filter-toggle {
-    position: relative;
-    display: inline-flex;
-    align-items: stretch;
-    justify-content: stretch;
-    height: var(--controls-height, 2.25rem);
-    padding: 0;
-    border: 1px solid $color-text;
-    background: $color-surface;
-    box-sizing: border-box;
+    color: $color-text-muted;
+    font: 500 $font-size-xl/1.2 $font-family-display;
+    letter-spacing: -0.035em;
     cursor: pointer;
-    @include haptic-click(0.02rem, 0.98, 90ms);
 
-    &:focus-visible {
-      outline: 2px solid $color-secondary;
-      outline-offset: 2px;
+    &[aria-pressed="true"] {
+      color: $color-text;
+      font-weight: 800;
     }
 
-    .filter-track {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
+    &:hover {
+      color: $color-text;
     }
-
-    .filter-thumb {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      width: 50%;
-      background: $color-text;
-      pointer-events: none;
-      will-change: transform;
-      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .filter-label {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 0 $space-2;
-      font-family: $font-family-display;
-      font-size: $font-size-sm;
-      font-weight: $font-weight-bold;
-      line-height: 1;
-      transition: color $transition-fast;
-      color: $color-text-muted;
-      &:hover {
-        text-decoration: underline;
-        text-decoration-thickness: 2px;
-        text-underline-offset: $text-underline-offset;
-      }
-    }
-
-    &.is-all {
-      .filter-label-all {
-        color: $color-surface;
-      }
-    }
-
-    &.is-aktuell {
-      .filter-thumb {
-        transform: translateX(100%);
-      }
-
-      .filter-label-aktuell {
-        color: $color-surface;
-      }
-    }
-  }
-
-  .gradient-icon {
-    font-size: $font-size-lg;
   }
 }
 
+.sort-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-text;
+  font-size: 1.375rem;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid $color-secondary;
+  outline-offset: 2px;
+}

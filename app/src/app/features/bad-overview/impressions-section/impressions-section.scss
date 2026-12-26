@@ -8,7 +8,7 @@
 .impressions-section {
   @include flex-column;
   gap: $space-2;
-  padding: $space-4 $space-3 0;
+  padding: $space-5 var(--page-inset) 0;
 }
 
 .impressions-section-header {

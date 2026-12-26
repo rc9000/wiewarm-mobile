@@ -2,11 +2,13 @@
 <dialog app-auth-dialog (close)="closeLogin()"></dialog>
 } }
 
-<div class="header-content">
-  <div class="branding">
-    <app-menu-bar />
-    <a class="app-title" routerLink="/" aria-label="wiewarm.ch Startseite">{{ title }}</a>
-  </div>
+<div class="header-content" [class.is-searching]="searchOpen()">
+  <a class="brand" routerLink="/" aria-label="wiewarm.ch Startseite" (click)="search.query.set('')">
+    <svg class="waves" viewBox="0 0 32 20" aria-hidden="true">
+      <path d="M2 6.5q4.7-4.5 9.3 0t9.3 0 9.4-.8M2 14.5q4.7-4.5 9.3 0t9.3 0 9.4-.8" />
+    </svg>
+    <span class="app-title">{{ title }}</span>
+  </a>
   <div class="header-actions">
     <button
       class="auth-toggle"
@@ -23,5 +25,37 @@
       <app-icon class="auth-login-icon" symbolId="#person" />
       }
     </button>
+    <button type="button" class="icon-button" aria-label="Suche öffnen" (click)="searchFocused.set(true); searchInput.focus()">
+      <app-icon symbolId="#search" />
+    </button>
+    <app-menu-bar />
   </div>
+
+  <form class="search" role="search" (submit)="$event.preventDefault(); searchInput.blur()">
+    <app-icon class="search-icon" symbolId="#search" />
+    <input
+      #searchInput
+      type="text"
+      inputmode="search"
+      enterkeyhint="search"
+      autocomplete="off"
+      placeholder="Ort, Bad oder Gewässer"
+      aria-label="Ort, Bad oder Gewässer suchen"
+      [attr.tabindex]="searchOpen() ? null : -1"
+      [value]="search.query()"
+      (focus)="searchFocused.set(true)"
+      (blur)="searchFocused.set(false)"
+      (input)="onSearch(searchInput.value)"
+      (keydown.escape)="closeSearch(searchInput)"
+    />
+    <button
+      type="button"
+      class="icon-button"
+      aria-label="Suche schliessen"
+      [attr.tabindex]="searchOpen() ? null : -1"
+      (click)="closeSearch(searchInput)"
+    >
+      <app-icon symbolId="#close" />
+    </button>
+  </form>
 </div>

@@ -8,7 +8,9 @@ import { ChangeDetectionStrategy, Component, output } from '@angular/core';
     (click)="close()"
     [attr.aria-label]="'Schliessen'"
   >
-    <span aria-hidden="true">&#10060;</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 5l14 14M19 5L5 19" />
+    </svg>
   </button> `,
   styleUrl: './close-button.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

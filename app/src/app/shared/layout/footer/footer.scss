@@ -9,11 +9,13 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem 1.25rem;
-  padding: $space-4 0 $space-4 $space-4;
+  margin-top: $space-6;
+  padding: $space-4 var(--page-inset);
+  border-top: 1px solid $color-text;
 
   .meta {
     color: $color-text;
-    font-family: $font-family-englebert;
+    font-family: $font-family-display;
     white-space: nowrap;
   }
 
@@ -31,32 +33,27 @@
     position: relative;
     display: inline-flex;
     height: var(--controls-height, 2.25rem);
-    padding: 0.2rem;
-    border: 2px solid $color-border;
-    border-radius: 999px;
-    background: linear-gradient(180deg, $color-surface, $color-surface-alt);
+    padding: 0;
+    border: 1px solid $color-text;
+    background: $color-surface;
     box-sizing: border-box;
     cursor: pointer;
     @include haptic-click(0.02rem, 0.98, 90ms);
 
     .theme-track {
-      box-shadow: $shadow-sm;
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: center;
-      border-radius: 999px;
-      background: linear-gradient(180deg, $color-surface-alt, $color-surface);
     }
 
     .theme-thumb {
       position: absolute;
-      top: 0.1rem;
-      bottom: 0.1rem;
-      left: 0.1rem;
-      width: calc(50% - 0.1rem);
-      border-radius: 999px;
-      background: $color-secondary;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 50%;
+      background: $color-text;
       will-change: transform;
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -65,7 +62,7 @@
       position: relative;
       z-index: 1;
       padding: 0 $space-2;
-      font-family: $font-family-englebert;
+      font-family: $font-family-display;
       font-weight: $font-weight-bold;
       line-height: 1;
       transition: color $transition-fast;

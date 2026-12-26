@@ -1,15 +1,10 @@
 @use "../../../../assets/styles/variables" as *;
 
-.menu-bar {
-  position: relative;
-}
-
 .menu-button {
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  margin-left: -$space-2;
   padding: 0;
   border: 0;
   background: none;
@@ -22,28 +17,28 @@
   }
 }
 
-.waves {
-  width: 2rem;
-  height: 2rem;
+.menu-icon {
+  width: 1.5rem;
+  height: 1.5rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 3.2;
-  stroke-linecap: round;
+  stroke-width: 2.2;
 }
 
 .menu {
   position: absolute;
   z-index: 1000;
-  top: calc(100% + #{$space-2});
-  left: -$space-3;
-  width: 100vw;
+  top: 100%;
+  right: 0;
+  width: 100%;
+  border-top: 1px solid $color-text;
   border-bottom: 2px solid $color-text;
   background: $color-surface;
   font-family: $font-family-display;
 
   @media (min-width: $breakpoint-md) {
-    width: 50vw;
-    border-right: 1px solid $color-text;
+    width: 50%;
+    border-left: 1px solid $color-text;
   }
 
   ul {
@@ -53,12 +48,12 @@
   }
 
   li + li {
-    border-top: 1px solid color-mix(in srgb, #{$color-text} 22%, transparent);
+    border-top: 1px solid var(--color-rule);
   }
 
   a {
     display: block;
-    padding: $space-4 $space-3;
+    padding: $space-4 var(--page-inset);
     color: $color-text;
     font-size: 1.375rem;
     font-weight: 700;

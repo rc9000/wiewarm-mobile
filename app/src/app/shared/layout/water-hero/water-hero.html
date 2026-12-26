@@ -2,7 +2,7 @@
   <h2 class="hero-title">
     <a [routerLink]="link()">{{ name() }}</a>
   </h2>
-  <p class="hero-place">{{ place() }}</p>
+  <p class="hero-place">{{ place() }} @if (canton()) {<span class="hero-canton">{{ canton() }}</span>}</p>
   <time class="hero-time" [class.is-stale]="stale()" [attr.datetime]="date()">{{ measured() }}</time>
   <ng-content />
 </div>

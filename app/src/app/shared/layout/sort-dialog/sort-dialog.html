@@ -1,39 +1,19 @@
-﻿<h2 id="sort-dialog-title">Sortieren nach:</h2>
+<h2 id="sort-dialog-title">Sortieren</h2>
 <app-close-button (closed)="close()" />
 <ul>
   @for (option of sortOptions; track option.field + option.direction) {
+  @let selected = sortField() === option.field && sortDirection() === option.direction;
   <li>
-    <a
-      href="#"
-      role="option"
-      class="sort-link"
-      [attr.aria-selected]="
-              sortField() === option.field && sortDirection() === option.direction
-            "
-      (click)="applySort(option.field, option.direction); $event.preventDefault();"
+    <button
+      type="button"
+      class="sort-option"
+      [attr.aria-pressed]="selected"
+      (click)="applySort(option.field, option.direction)"
     >
-      <img
-        class="no-underline"
-        aria-hidden="true"
-        [attr.src]="option.icon"
-        alt
-        width="16"
-        height="14"
-      />&nbsp;
-      <span
-        class="no-underline"
-        [class.is-selected]="
-            sortField() === option.field &&
-            sortDirection() === option.direction
-          "
-      >
-        {{ option.label }}
-      </span>
-      @if( sortField() === option.field && sortDirection() === option.direction
-      ) {
-      <span>&#10003;</span>
-      }
-    </a>
+      <span>{{ option.label }}</span>
+      <span aria-hidden="true">{{ option.direction === 'asc' ? '↑' : '↓' }}</span>
+      <span class="visually-hidden">{{ option.direction === 'asc' ? 'aufsteigend' : 'absteigend' }}</span>
+    </button>
   </li>
   }
 </ul>

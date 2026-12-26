@@ -7,10 +7,10 @@ type State = 'idle' | 'loading' | 'error';
   template: `
     @switch (state()) {
       @case ('loading') {
-        <p class="status" role="status">⏳ {{ loadingMsg() }}</p>
+        <p class="status" role="status">{{ loadingMsg() }}</p>
       }
       @case ('error') {
-        <p class="status error" role="alert">❌ {{ errorMsg() }}</p>
+        <p class="status error" role="alert">{{ errorMsg() }}</p>
       }
     }
   `,
@@ -19,11 +19,11 @@ type State = 'idle' | 'loading' | 'error';
       @use '../../../../assets/styles/variables' as *;
       .status,
       .error {
-        text-align: center;
-        font-family: $font-family-englebert;
+        margin: 0;
+        font-family: $font-family-display;
       }
       .status {
-        padding: 1rem;
+        padding: 0.75rem 0;
       }
       .error {
         color: var(--color-error, #f00);

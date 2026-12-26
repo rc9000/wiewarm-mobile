@@ -7,13 +7,8 @@
     [attr.aria-expanded]="isMenuOpen()"
     (click)="toggle()"
   >
-    <!-- Two waves: the brand mark. Open, it turns into a cross. -->
-    <svg class="waves" viewBox="0 0 32 32" aria-hidden="true">
-      @if (isMenuOpen()) {
-      <path d="M7 7l18 18M25 7L7 25" />
-      } @else {
-      <path d="M3 12.5q4.5-4 9 0t9 0 8-1M3 20.5q4.5-4 9 0t9 0 8-1" />
-      }
+    <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path [attr.d]="isMenuOpen() ? 'M5 5l14 14M19 5L5 19' : 'M2 6h20M2 12h20M2 18h20'" />
     </svg>
   </button>
   @if (isMenuOpen()) {

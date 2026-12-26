@@ -34,6 +34,5 @@ export class FilterSortControlsComponent {
   readonly SORT_FIELDS = SORT_FIELDS;
   readonly FILTER_FIELDS = FILTER_FIELDS;
 
-  readonly toggle = () =>
-    this.setFilter.emit(this.filterOption() === 'aktuell' ? 'all' : 'aktuell');
+  protected readonly filterFields: FilterField[] = ['all', 'aktuell'];
 }

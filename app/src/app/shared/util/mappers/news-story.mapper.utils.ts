@@ -25,7 +25,8 @@ export function resolveImageUrl(
   if (ABS_URL.test(p)) return p;
 
   const b = base.endsWith('/') ? base : `${base}/`;
-  return new URL(p.replace(/^\/+/, ''), b).toString();
+  // The development base is a path («/image-proxy») and needs the page's origin.
+  return new URL(p.replace(/^\/+/, ''), new URL(b, document.baseURI)).toString();
 }
 
 export function hashString(input: string): string {

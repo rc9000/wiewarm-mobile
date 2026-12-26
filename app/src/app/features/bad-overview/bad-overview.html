@@ -6,6 +6,7 @@
     class="station-hero"
     [name]="station.title"
     [place]="station.place"
+    [canton]="station.item.kanton"
     [measured]="station.item.date_pretty"
     [date]="station.item.date"
     [stale]="station.stale"
@@ -17,43 +18,16 @@
   </app-water-hero>
   }
 
-  <div class="station-list">
-  <div class="bad-overview-header">
-    <section
-      class="temperatures-section"
-      aria-labelledby="temperatures-heading"
-    >
-      <div class="section-heading-row">
-        <h1 id="temperatures-heading" class="section-title">
-          {{ listHeading() }}
-        </h1>
-        <!-- <details class="temp-legend">
-          <summary aria-label="Temperaturfarben erklären">i</summary>
-          <div class="temp-legend-panel">
-            <p>Farbenskale für die Wassertemperatur:</p>
-            <ul class="temp-legend-list">
-              @for (step of temperatureScale; track step.className) {
-              <li>
-                <span class="temp-legend-dot" [class]="step.className"></span>
-                <span>{{ step.label }}: {{ step.rangeText }}</span>
-              </li>
-              }
-            </ul>
-          </div>
-        </details> -->
-      </div>
-
-      <div class="search-controls">
-        <app-bad-search [(value)]="searchInput"></app-bad-search>
-        <app-filter-sort-controls
-          [sortOption]="this.listPreferences.sortField()"
-          [sortDirection]="this.listPreferences.sortDirection()"
-          [filterOption]="this.listPreferences.filterField()"
-          (setSort)="this.listPreferences.setSort($event.field, $event.direction)"
-          (setFilter)="this.listPreferences.setFilter($event)"
-        ></app-filter-sort-controls>
-      </div>
-    </section>
+  <div #list class="station-list">
+  <div class="list-head">
+    <h1 class="visually-hidden">{{ listHeading() }}</h1>
+    <app-filter-sort-controls
+      [sortOption]="listPreferences.sortField()"
+      [sortDirection]="listPreferences.sortDirection()"
+      [filterOption]="listPreferences.filterField()"
+      (setSort)="listPreferences.setSort($event.field, $event.direction)"
+      (setFilter)="listPreferences.setFilter($event)"
+    ></app-filter-sort-controls>
   </div>
 
   <app-loading-error
@@ -66,6 +40,7 @@
     @for (item of filteredItems(); track item.beckenid) {
     <app-bad-item
       [item]="item"
+      [favorite]="favoriteService.isFavorite(item)"
       [focused]="item.beckenid === hero()?.item?.beckenid"
       (selected)="focus.beckenid.set(item.beckenid)"
     ></app-bad-item>
@@ -74,13 +49,12 @@
   @if (!badResource.isLoading() && !badResource.error() &&
     filteredItems().length === 0 ) {
     <div class="status" role="status">
-      <span aria-hidden="true">&#128533;</span>
       <p>Keine Resultate gefunden.</p>
       @if (searchSuggestion(); as suggestion) {
       <button
         type="button"
         class="search-suggestion"
-        (click)="searchInput.set(suggestion)"
+        (click)="search.query.set(suggestion)"
       >
         <span>Meintest du</span>
         <strong>{{ suggestion }}</strong>

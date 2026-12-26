@@ -6,10 +6,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  background: $color-bg;
-  border: 1px solid $color-border;
-  border-radius: $radius-md;
-  font-family: $font-family-englebert;
+  font-family: $font-family-display;
   overflow: hidden;
 }
 
@@ -40,7 +37,7 @@
 }
 
 .impression-content {
-  padding: $space-2 $space-3;
+  padding: $space-2 0;
   min-width: 0;
 }
 
@@ -68,7 +65,7 @@
   min-width: 0;
   overflow: hidden;
   padding: 0 $space-1;
-  color: var(--impression-card-accent-color, #{$color-secondary});
+  color: $color-text;
   font-size: $font-size-sm;
   font-weight: $font-weight-bold;
   text-overflow: ellipsis;
@@ -108,10 +105,4 @@
   white-space: nowrap;
   text-align: right;
   text-overflow: ellipsis;
-}
-
-@media (max-width: $breakpoint-sm) {
-  .impression-content {
-    padding: $space-2 $space-3;
-  }
 }

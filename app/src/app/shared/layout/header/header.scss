@@ -18,36 +18,26 @@
 
 .header-content {
   @include flex-between;
-  padding: $space-2 $space-3;
+  position: relative;
+  height: 3.5rem;
+  padding: 0 var(--page-inset);
   background: $color-surface;
   border-bottom: 1px solid $color-text;
-
-  .branding {
-    display: flex;
-    align-items: center;
-    gap: $space-2;
-
-    .app-title {
-      font-family: $font-family-display;
-      font-size: 1.375rem;
-      font-weight: 800;
-      letter-spacing: -0.045em;
-      color: $color-text;
-      text-decoration: none;
-    }
-  }
+  font-family: $font-family-display;
 
   .header-actions {
     display: flex;
     align-items: center;
     gap: $space-2;
+    /* The icons, not their larger touch areas, end on the page edge. */
+    margin-right: -0.625rem;
   }
 
   .auth-toggle {
     background: none;
     border: none;
     font-size: $font-size-lg;
-    font-family: $font-family-englebert;
+    font-family: $font-family-display;
     cursor: pointer;
     padding: 0;
     border-bottom: 2px solid transparent;
@@ -82,4 +72,97 @@
     }
   }
 
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  color: $color-text;
+  text-decoration: none;
+}
+
+.waves {
+  width: 2rem;
+  height: 1.25rem;
+  margin-left: -0.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+.app-title {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-text;
+  font-size: 1.375rem;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 3px solid $color-secondary;
+    outline-offset: -3px;
+  }
+}
+
+/* Lies over the header and opens from the magnifier on the right. Clipped instead of hidden, so the tap itself can
+   focus the field; phones only then show the keyboard. */
+.search {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: 0 calc(var(--page-inset) - 0.625rem) 0 var(--page-inset);
+  background: $color-surface;
+  clip-path: inset(0 0 0 100%);
+  pointer-events: none;
+  transition: clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+
+  .search-icon {
+    flex: none;
+    font-size: 1.375rem;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: $color-text;
+    font: 700 1.375rem $font-family-display;
+    letter-spacing: -0.035em;
+
+    &::placeholder {
+      color: $color-text-muted;
+      font-weight: 400;
+      opacity: 1;
+    }
+  }
+}
+
+.is-searching .search {
+  clip-path: inset(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search {
+    transition: none;
+  }
 }
