@@ -95,13 +95,25 @@
 }
 
 // Accessibility – Focus-Ring
-@mixin focus-ring {
-  transition:
-    filter $transition-slow,
-    color $transition-slow;
-  &:focus {
-    outline: $focus-outline-width solid var(--color-surface);
-    outline-offset: $focus-outline-offset;
-    outline-color: $focus-outline-color;
+@mixin focus-ring($offset: $focus-outline-offset) {
+  &:focus-visible {
+    outline: $focus-outline-width solid $focus-outline-color;
+    outline-offset: $offset;
   }
+}
+
+// A lone icon with a full touch area
+@mixin icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: $touch-size;
+  height: $touch-size;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-text;
+  font-size: 1.375rem;
+  cursor: pointer;
+  @include focus-ring;
 }

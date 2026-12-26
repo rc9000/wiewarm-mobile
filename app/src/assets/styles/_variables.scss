@@ -23,6 +23,13 @@ $color-text-muted: var(--color-text-muted) !default; // Muted Text
 $color-link: var(--color-primary) !default;
 $color-link-hover: var(--color-link-hover) !default;
 
+// Water, also drawn by water-renderer.util.ts. The deep tones carry white text.
+$color-water-pool: var(--color-water-pool) !default;
+$color-water-pool-deep: var(--color-water-pool-deep) !default;
+$color-water-river: var(--color-water-river) !default;
+$color-water-river-deep: var(--color-water-river-deep) !default;
+$color-water-lake: var(--color-water-lake) !default;
+
 // Orama search accent
 $color-orama-violet: #6c47ff !default;
 $color-orama-violet-soft: #f2efff !default;
@@ -82,6 +89,9 @@ $radius-l: 1.25rem !default; //16px
 $row-height-sm: 52px !default;
 $row-height-md: 81px !default;
 
+// Smallest comfortable touch target
+$touch-size: 2.75rem !default; //44px
+
 // Shadows
 $shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05) !default;
 $shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1) !default;
@@ -92,7 +102,7 @@ $transition-medium: 0.3s ease-in-out !default;
 $transition-slow: 0.5s ease-in-out !default;
 
 // Accessibility – Focus-Ring
-$focus-outline-color: $color-primary-dark !default;
+$focus-outline-color: currentColor !default; // contrast on light, dark and inverted rows
 $focus-outline-width: 3px !default;
 $focus-outline-offset: -3px !default;
 

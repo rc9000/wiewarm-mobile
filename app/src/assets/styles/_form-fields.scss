@@ -26,7 +26,7 @@
 // Text-Input / Select / Textarea
 @mixin form-input {
   width: 100%;
-  min-height: 2.75rem;
+  min-height: $touch-size;
   padding: 0 $space-3;
   border: 2px solid $color-border;
   border-radius: $radius-l;
