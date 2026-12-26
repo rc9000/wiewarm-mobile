@@ -9,7 +9,9 @@ export function toTimestamp(
   primaryDate: string | null | undefined,
   fallbackDate: string | null | undefined,
 ): number {
-  return (parseDate(primaryDate ?? fallbackDate ?? null))?.getTime() ?? 0;
+  return (
+    parseDate(primaryDate ?? null) ?? parseDate(fallbackDate ?? null)
+  )?.getTime() ?? 0;
 }
 
 export function isOlderThanOneMonth(dateStr: string | null): boolean {
